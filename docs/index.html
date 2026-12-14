@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>resume-prism — Five Reader Spectra &amp; Probe Calibration Workbench</title>
+    <meta
+      name="description"
+      content="Zero-upload bilingual (zh-CN/en) resume diagnostic workbench: refracts drafts across 5 reader lenses, exposes AI bloat and denominator-free metrics, generates 3-tier follow-up probes, and bridges to Liyuk/interview-compass."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpolygon points='16,6 26,24 6,24' fill='none' stroke='%23ffffff' stroke-width='2.4'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <div class="brand-row">
+            <span class="prism-mark" aria-hidden="true">&#9651;</span>
+            <h1 id="ui-title">resume-prism</h1>
+            <span class="badge badge-teal" id="ui-privacy-badge">100% In-Browser · Zero Upload</span>
+            <span class="badge badge-blue" id="ui-no-score-badge">Zero 0–100 Score · Zero Ghostwriting</span>
+          </div>
+          <p class="subtitle" id="ui-subtitle"></p>
+        </div>
+        <nav class="top-links" aria-label="Language and repository links">
+          <div class="lang-switch" role="group" aria-label="Language toggle">
+            <button type="button" class="lang-btn" id="lang-zh-btn" data-lang="zh-CN">中文</button>
+            <button type="button" class="lang-btn" id="lang-en-btn" data-lang="en">EN</button>
+          </div>
+          <a class="top-link" id="compass-top-link" href="https://liyuk.github.io/interview-compass/" target="_blank" rel="noreferrer">Interview Compass ↗</a>
+          <a class="top-link" href="https://github.com/Liyuk/resume-prism" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="top-link" href="https://github.com/Liyuk/resume-prism/blob/main/docs/COMPETITIVE_LANDSCAPE.md" target="_blank" rel="noreferrer">Landscape</a>
+        </nav>
+      </header>
+
+      <section class="invariant-strip" aria-label="Diagnostic posture summary">
+        <div class="stat-card">
+          <div class="stat-label" id="kpi-label-1"></div>
+          <div class="stat-value" id="kpi-value-1"></div>
+          <div class="stat-sub" id="kpi-sub-1"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" id="kpi-label-2"></div>
+          <div class="stat-value" id="kpi-value-2"></div>
+          <div class="stat-sub" id="kpi-sub-2"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" id="kpi-label-3"></div>
+          <div class="stat-value" id="kpi-value-3"></div>
+          <div class="stat-sub" id="kpi-sub-3"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" id="kpi-label-4"></div>
+          <div class="stat-value" id="kpi-value-4"></div>
+          <div class="stat-sub" id="kpi-sub-4"></div>
+        </div>
+      </section>
+
+      <div class="tabs">
+        <div class="tab-group" role="tablist" aria-label="Diagnostic views">
+          <button type="button" class="tab-btn active" role="tab" id="tab-spectra" data-tab="spectra"></button>
+          <button type="button" class="tab-btn" role="tab" id="tab-probes" data-tab="probes"></button>
+          <button type="button" class="tab-btn" role="tab" id="tab-diff" data-tab="diff"></button>
+        </div>
+        <div class="tab-group">
+          <button type="button" class="btn" id="copy-prompt-btn"></button>
+          <button type="button" class="btn btn-primary" id="copy-brief-btn"></button>
+        </div>
+      </div>
+
+      <div class="workbench">
+        <aside class="panel" aria-label="Resume & calibration controls">
+          <h2 class="panel-title">
+            <span id="input-panel-heading"></span>
+            <span class="badge" id="seed-badge">Seed=20261214</span>
+          </h2>
+
+          <div class="control-group">
+            <label class="control-label" for="preset-select" id="label-preset"></label>
+            <select id="preset-select"></select>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label" id="label-variant"></span>
+            <div class="segmented">
+              <button type="button" class="seg-btn active" id="variant-before-btn" data-variant="before"></button>
+              <button type="button" class="seg-btn" id="variant-after-btn" data-variant="after"></button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="stage-select" id="label-stage"></label>
+            <select id="stage-select"></select>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="role-select" id="label-role"></label>
+            <select id="role-select"></select>
+          </div>
+
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-nonlinear" />
+              <span id="label-nonlinear"></span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="toggle-hobby" />
+              <span id="label-hobby"></span>
+            </label>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="resume-input" id="label-resume-text"></label>
+            <textarea id="resume-input" rows="13" spellcheck="false"></textarea>
+            <div class="file-row">
+              <input type="file" id="file-upload" accept=".md,.txt,.json" style="font-size:11px;max-width:210px;" />
+              <span class="file-label" id="local-only-hint"></span>
+            </div>
+          </div>
+
+          <div class="control-group" style="margin-bottom:0;">
+            <label class="control-label" for="jd-input" id="label-jd-text"></label>
+            <textarea id="jd-input" rows="4" spellcheck="false"></textarea>
+          </div>
+        </aside>
+
+        <section class="canvas-stack" aria-live="polite">
+          <!-- Tab 1: 5 Reader Spectra + Scanner Findings + Ceiling -->
+          <div id="view-spectra" class="canvas-stack">
+            <div class="panel">
+              <h2 class="panel-title">
+                <span id="lenses-heading"></span>
+                <span class="badge badge-indigo" id="stage-proof-pill"></span>
+              </h2>
+              <div class="lenses-grid" id="lenses-grid"></div>
+            </div>
+
+            <div class="ceiling-banner" id="ceiling-banner"></div>
+
+            <div class="panel">
+              <h2 class="panel-title">
+                <span id="findings-heading"></span>
+                <span class="badge" id="findings-count-pill"></span>
+              </h2>
+              <div class="finding-list" id="findings-list"></div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Keep/Narrow/Cut Triage + 3-Tier Probes + Interview Compass Bridge -->
+          <div id="view-probes" class="canvas-stack hidden">
+            <div class="panel">
+              <h2 class="panel-title">
+                <span id="triage-heading"></span>
+                <span class="badge badge-teal" id="triage-summary-pill"></span>
+              </h2>
+              <div class="triage-filters" id="triage-filters"></div>
+              <div class="triage-grid" id="triage-grid"></div>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel-title">
+                <span id="probes-heading"></span>
+                <span class="badge badge-blue" id="probes-rule-pill"></span>
+              </h2>
+              <div class="probe-grid" id="probe-grid"></div>
+            </div>
+
+            <div class="panel">
+              <h2 class="panel-title">
+                <span id="bridge-heading"></span>
+                <a class="badge badge-indigo" id="bridge-profile-link" href="#" target="_blank" rel="noreferrer"></a>
+              </h2>
+              <div class="bridge-grid" id="bridge-grid"></div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Before vs After Diff -->
+          <div id="view-diff" class="canvas-stack hidden">
+            <div class="panel">
+              <h2 class="panel-title">
+                <span id="diff-heading"></span>
+                <span class="badge badge-teal" id="diff-summary-pill"></span>
+              </h2>
+              <p class="subtitle" id="diff-persona-note" style="margin-bottom:10px;"></p>
+              <div class="diff-columns" id="diff-columns"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer-note">
+        <span id="footer-boundary"></span>
+        <span>
+          <a href="https://liyuk.com/consulting/2026/12/how-to-revise-your-resume/" target="_blank" rel="noreferrer" id="footer-essay-link"></a>
+          &middot;
+          <a href="https://liyuk.github.io/interview-compass/" target="_blank" rel="noreferrer">interview-compass</a>
+        </span>
+      </footer>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

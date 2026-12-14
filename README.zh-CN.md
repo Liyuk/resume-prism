@@ -1,0 +1,98 @@
+# resume-prism
+
+> **一份简历，五束审阅光谱 —— 不打 0–100 总分，不下录用结论，不代写润色。**  
+> 中英双语（`zh-CN` / `en`）、零上传确定性简历诊断引擎、CLI、只读 MCP 服务与 GitHub Pages 在线工作台（Node 24 + 严格 TypeScript，零运行时第三方依赖）。
+
+[![CI](https://github.com/Liyuk/resume-prism/actions/workflows/ci.yml/badge.svg)](https://github.com/Liyuk/resume-prism/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](./LICENSE)
+
+**[在线交互工作台 (GitHub Pages)](https://liyuk.github.io/resume-prism/?lang=zh)** · **[English README](./README.md)** · **[竞品调研与差异化](./docs/COMPETITIVE_LANDSCAPE.md)** · **[下游能力参考：Interview Compass](https://liyuk.github.io/interview-compass/zh/)**
+
+---
+
+## 为什么做 `resume-prism`
+
+市面上大多数简历工具都把招聘方压缩成了一个模糊的“雇主”，给你一个黑盒 **0–100 ATS 分数**，再附带一键 AI 改写。但一份简历从投递到拿 Offer，至少要依次经过**五束完全不同的审阅光谱**：
+
+1. **HR / 初筛官**：关键词基本盘、经历切换叙事逻辑，以及受用人部门供需影响的松紧门槛。
+2. **基础面面试官**：技术名词底下有没有真原理（**“视频播放器测试”**：编解码、多开 CPU/内存压测、容器虚拟化、GC 回收）。
+3. **交叉验证面试官**：时间线一致性、“我们”写成“我”的归因边界、百分比的基线与分母口径。
+4. **直接招聘主管（Direct HM）**：进组能不能接住当前和下一阶段难题；是否从“流水账”倒转成“业务价值链 → 留存/稳定性 → 技术指标”。
+5. **跨级领导（Skip-Level）**：成长上限、决定权边界、管理岗的人/预算/算力调动能力，以及爱好跨界时的四项现实检验。
+
+AI 改写出来的“完美简历”往往在评分工具里拿到高分，一进面试被追问两层就原形毕露。`resume-prism` 的定位是**投递前的抗脆弱校准镜**：先帮你把问题找出来，再把薄弱项直接转进 [`Liyuk/interview-compass`](https://liyuk.github.io/interview-compass/zh/) 练透证据与表达。
+
+![五束审阅光谱诊断工作台](./docs/screenshots/hero.png)
+
+---
+
+## 系统架构与核心能力
+
+```mermaid
+flowchart LR
+    Input["Markdown / resume.json + Target JD"] --> Parser["Deterministic Parser & Metric Tokenizer"]
+    Parser --> Scanner["Anti-AI-Bloat, Attribution & Ceiling Scanner"]
+    Scanner --> Triage["Keep / Narrow / Cut Triage"]
+    Parser --> Lenses["5 Reader Spectra (Zero Composite Score)"]
+    Scanner --> Lenses
+    Triage --> Probes["3-Tier Cascading Probes (L1 -> L2 -> L3)"]
+    Scanner --> Bridge["Static Interview Compass Bridge (Domains A-H)"]
+    Probes --> Brief["Zero-Ghostwriting Defense Brief"]
+    Bridge --> Brief
+```
+
+- **五束审阅光谱引擎（[`src/engine/lenses.ts`](./src/engine/lenses.ts)）**：针对 `Intern`、`Campus / New Grad`、`Mid-Senior IC`、`Engineering Manager` 四个阶段校准，并显式支持 **非连续/被动转岗经历** 与 **圈内爱好跨界（商业模式/人际协作/KPI/热爱边界四问）**。
+- **确定性反 AI 套话、归因与指标溯源扫描器（[`src/engine/scanner.ts`](./src/engine/scanner.ts)）**：中英双语规则捕捉“主导全栈”个人切片缺失、无基线/无分母百分比（附带《简历怎么改》的诚实稳定性替代方案）、任务流水账、阶段错位、AI 套话、单段条数膨胀、`Keep / Narrow / Cut` 分诊，以及 **20%–30% 修改上限** 提醒。
+- **三层递进追问生成器（“视频播放器测试”，[`src/engine/probes.ts`](./src/engine/probes.ts)）**：为重点经历生成 `L1 背景归属 -> L2 底层机制与放弃方案 -> L3 线上故障与因果` 三层追问树，并明确提示**把取舍留到面试嘴里，不要硬塞满简历纸面**。
+- **静态直连 `interview-compass`（[`src/bridge/interview-compass.ts`](./src/bridge/interview-compass.ts)）**：精确对齐 `Liyuk/interview-compass` 的 `A–H` 能力域（重点对位 `C` 指标因果与 `H` 贡献归属/诚信/边界）及 `1–4` 证据锚点对照镜，支持导出零代写校准提纲。
+- **零上传双语工作台（[`docs/index.html`](./docs/index.html)）**：浏览器本地实时运行与 Node 引擎完全一致的 TypeScript 编译产物（`?lang=zh` / `?lang=en` 切换，内置 4 套 `Seed=20261214` 样本 Before/After 对照）。
+
+![Before vs After 校准前后对照](./docs/screenshots/before-after-diff.png)
+
+---
+
+## 本地运行与 CLI / MCP
+
+```bash
+git clone https://github.com/Liyuk/resume-prism.git
+cd resume-prism
+npm ci
+
+npm run typecheck
+npm test
+npm run build:demo
+```
+
+### 常用命令
+
+```bash
+# 分析本地 Markdown 或 resume.json 简历
+node ./bin/resume-prism.mjs analyze --file ./resume.md --stage campus --role frontend --jd ./jd.txt --lang zh-CN
+
+# 生成视频播放器案例三层追问树
+node ./bin/resume-prism.mjs probes --preset campus-new-grad --lang zh-CN
+
+# 对比过度包装 Before 与证据落地 After（Seed=20261214）
+node ./bin/resume-prism.mjs compare --preset senior-frontend-fullstack --lang zh-CN
+
+# 启动只读 stdio MCP 服务
+node ./bin/resume-prism.mjs mcp
+```
+
+---
+
+## 谁不应该使用这个工具
+
+| 如果你最需要的是…… | 请直接用这些替代工具 | 原因 |
+| --- | --- | --- |
+| **精美排版、LaTeX/Typst 导出 PDF** | [Reactive Resume](https://github.com/reactive-resume/reactive-resume) 或 [RenderCV](https://github.com/rendercv/rendercv) | `resume-prism` 是审阅与排雷工具，不做简历排版编辑器。 |
+| **一键 AI 改写、润色或生成求职信** | [Resume-Matcher](https://github.com/srbhr/Resume-Matcher)、[Teal HQ](https://www.tealhq.com) 或 [Kickresume](https://www.kickresume.com) | `resume-prism` 刻意拒绝代写，避免把简历包装到你现场扛不住的深度。 |
+| **批量海投爬取、看板管理或自动填表** | [career-ops](https://github.com/career-ops-hq/career-ops) 或 [Teal HQ](https://www.tealhq.com) | 本工具面向高意向岗位的事前校准，不做投递流水线自动化。 |
+| **模拟商业 ATS 解析或拿 80%+ 匹配徽章** | Reactive Resume `/ats-checker` 或 [Jobscan](https://www.jobscan.co) | 拒绝单一复合打分，关键词仅作为 HR 视角的基础盘之一。 |
+| **没有真实项目沉淀却想两周包装成资深** | 扎实做项目并在 [Interview Compass](https://liyuk.github.io/interview-compass/zh/) 系统备考 | 尊重 **20%–30% 改写上限**：工具不能凭空合成从未做过的经验。 |
+
+---
+
+## 开源协议
+
+[MIT](./LICENSE) © 2026 Liyuk

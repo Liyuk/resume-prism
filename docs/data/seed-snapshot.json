@@ -1,0 +1,356 @@
+{
+  "version": "1.0.0",
+  "seed": 20261214,
+  "invariants": {
+    "compositeScore": false,
+    "hireVerdict": false,
+    "oneClickRewrite": false,
+    "serverUpload": false
+  },
+  "presets": [
+    {
+      "id": "campus-new-grad",
+      "seed": 20261214,
+      "stage": "campus",
+      "role": "frontend",
+      "title": {
+        "zh": "校招 / 应届前端（视频播放器经典案例）",
+        "en": "Campus / New-Grad Frontend (Video Player Test)"
+      },
+      "summaryDelta": {
+        "zh": {
+          "criticalDelta": -3,
+          "totalFindingsDelta": -9,
+          "keepCountBefore": 0,
+          "keepCountAfter": 3,
+          "cutCountBefore": 3,
+          "cutCountAfter": 0,
+          "ceilingBefore": "exceeds-defensible-depth",
+          "ceilingAfter": "within-ceiling",
+          "lensesSummary": [
+            {
+              "lensId": "hr-screener",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "fundamentals",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "cross-check",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "hiring-manager",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "skip-level",
+              "beforePosture": "needs-calibration",
+              "afterPosture": "grounded"
+            }
+          ]
+        },
+        "en": {
+          "criticalDelta": -4,
+          "totalFindingsDelta": -9,
+          "keepCountBefore": 0,
+          "keepCountAfter": 3,
+          "cutCountBefore": 3,
+          "cutCountAfter": 0,
+          "ceilingBefore": "exceeds-defensible-depth",
+          "ceilingAfter": "within-ceiling",
+          "lensesSummary": [
+            {
+              "lensId": "hr-screener",
+              "beforePosture": "needs-calibration",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "fundamentals",
+              "beforePosture": "needs-calibration",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "cross-check",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "hiring-manager",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "skip-level",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "senior-frontend-fullstack",
+      "seed": 20261214,
+      "stage": "mid-senior",
+      "role": "frontend",
+      "title": {
+        "zh": "资深前端 / 全栈工程师（含业务线关停转岗履历）",
+        "en": "Senior Frontend / Fullstack (with Non-Linear Pivot)"
+      },
+      "summaryDelta": {
+        "zh": {
+          "criticalDelta": -5,
+          "totalFindingsDelta": -12,
+          "keepCountBefore": 0,
+          "keepCountAfter": 3,
+          "cutCountBefore": 2,
+          "cutCountAfter": 0,
+          "ceilingBefore": "exceeds-defensible-depth",
+          "ceilingAfter": "within-ceiling",
+          "lensesSummary": [
+            {
+              "lensId": "hr-screener",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "fundamentals",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "cross-check",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "hiring-manager",
+              "beforePosture": "needs-calibration",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "skip-level",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            }
+          ]
+        },
+        "en": {
+          "criticalDelta": -4,
+          "totalFindingsDelta": -11,
+          "keepCountBefore": 0,
+          "keepCountAfter": 3,
+          "cutCountBefore": 2,
+          "cutCountAfter": 0,
+          "ceilingBefore": "exceeds-defensible-depth",
+          "ceilingAfter": "within-ceiling",
+          "lensesSummary": [
+            {
+              "lensId": "hr-screener",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "fundamentals",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "cross-check",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "hiring-manager",
+              "beforePosture": "needs-calibration",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "skip-level",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "staff-commerce-architect",
+      "seed": 20261214,
+      "stage": "mid-senior",
+      "role": "backend",
+      "title": {
+        "zh": "资深 / Staff 电商交易后端架构师（支付对账与合规）",
+        "en": "Staff Commerce Backend Architect (Idempotency & Compliance)"
+      },
+      "summaryDelta": {
+        "zh": {
+          "criticalDelta": -2,
+          "totalFindingsDelta": -6,
+          "keepCountBefore": 0,
+          "keepCountAfter": 2,
+          "cutCountBefore": 2,
+          "cutCountAfter": 0,
+          "ceilingBefore": "exceeds-defensible-depth",
+          "ceilingAfter": "within-ceiling",
+          "lensesSummary": [
+            {
+              "lensId": "hr-screener",
+              "beforePosture": "needs-calibration",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "fundamentals",
+              "beforePosture": "needs-calibration",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "cross-check",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "hiring-manager",
+              "beforePosture": "needs-calibration",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "skip-level",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            }
+          ]
+        },
+        "en": {
+          "criticalDelta": -3,
+          "totalFindingsDelta": -4,
+          "keepCountBefore": 0,
+          "keepCountAfter": 2,
+          "cutCountBefore": 1,
+          "cutCountAfter": 0,
+          "ceilingBefore": "exceeds-defensible-depth",
+          "ceilingAfter": "within-ceiling",
+          "lensesSummary": [
+            {
+              "lensId": "hr-screener",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "fundamentals",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "cross-check",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "hiring-manager",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "skip-level",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "engineering-manager",
+      "seed": 20261214,
+      "stage": "em",
+      "role": "engineering",
+      "title": {
+        "zh": "工程管理者（EM：脱离 IC 流水账，证明人/预算/算力调动）",
+        "en": "Engineering Manager (Staffing, Budget & Compute Advocacy)"
+      },
+      "summaryDelta": {
+        "zh": {
+          "criticalDelta": -3,
+          "totalFindingsDelta": -6,
+          "keepCountBefore": 0,
+          "keepCountAfter": 2,
+          "cutCountBefore": 3,
+          "cutCountAfter": 0,
+          "ceilingBefore": "exceeds-defensible-depth",
+          "ceilingAfter": "within-ceiling",
+          "lensesSummary": [
+            {
+              "lensId": "hr-screener",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "fundamentals",
+              "beforePosture": "needs-calibration",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "cross-check",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "hiring-manager",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "skip-level",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            }
+          ]
+        },
+        "en": {
+          "criticalDelta": -2,
+          "totalFindingsDelta": -4,
+          "keepCountBefore": 1,
+          "keepCountAfter": 2,
+          "cutCountBefore": 1,
+          "cutCountAfter": 0,
+          "ceilingBefore": "exceeds-defensible-depth",
+          "ceilingAfter": "within-ceiling",
+          "lensesSummary": [
+            {
+              "lensId": "hr-screener",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "fundamentals",
+              "beforePosture": "needs-calibration",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "cross-check",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "hiring-manager",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            },
+            {
+              "lensId": "skip-level",
+              "beforePosture": "probe-heavy",
+              "afterPosture": "grounded"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

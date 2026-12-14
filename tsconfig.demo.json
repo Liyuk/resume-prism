@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "outDir": "./docs/lib",
+    "rootDir": "./src",
+    "rewriteRelativeImportExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true
+  },
+  "include": [
+    "src/index.ts",
+    "src/types.ts",
+    "src/parser.ts",
+    "src/engine/**/*.ts",
+    "src/bridge/**/*.ts",
+    "src/fixtures/**/*.ts",
+    "src/prompts.ts"
+  ]
+}
