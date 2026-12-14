@@ -14,6 +14,22 @@ import { scanResume } from './engine/scanner.ts';
 import { SYNTHETIC_PRESETS, SYNTHETIC_SEED, getPresetById } from './fixtures/seed-20261214.ts';
 import { analyzeJdAlignment, parseResume } from './parser.ts';
 import { buildExternalCalibrationPrompt } from './prompts.ts';
+import {
+  FULL_RESUME_STARTER,
+  QUICK_BULLET_STARTER,
+  applyInlineBulletRevision,
+  buildAllBulletProbeTrees,
+  buildInterviewDefenseCheatsheet,
+  buildSanitizedDiagnosticPacket,
+  exportRevisedResumeMarkdown,
+  inspectSingleBullet,
+  sanitizeTextForMentorReview,
+} from './workbench.ts';
+import type {
+  BulletDrillChecklist,
+  InlineRevisionResult,
+  SingleBulletAudit,
+} from './workbench.ts';
 import type {
   ContextOptions,
   DiagnosticReport,
@@ -23,18 +39,32 @@ import type {
 } from './types.ts';
 
 export * from './types.ts';
+export type {
+  BulletDrillChecklist,
+  InlineRevisionResult,
+  SingleBulletAudit,
+};
 export {
   COMPASS_DOMAINS,
   ENGINE_VERSION,
+  FULL_RESUME_STARTER,
+  QUICK_BULLET_STARTER,
   ROLE_PROFILES,
   STAGE_PROFILES,
   SYNTHETIC_PRESETS,
   SYNTHETIC_SEED,
+  applyInlineBulletRevision,
+  buildAllBulletProbeTrees,
   buildExternalCalibrationPrompt,
+  buildInterviewDefenseCheatsheet,
+  buildSanitizedDiagnosticPacket,
+  exportRevisedResumeMarkdown,
   getPresetById,
+  inspectSingleBullet,
   normalizeRoleId,
   normalizeStageId,
   pickText,
+  sanitizeTextForMentorReview,
 };
 
 export interface AnalyzeInput {

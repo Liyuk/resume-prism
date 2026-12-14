@@ -21,6 +21,7 @@
     "src/engine/**/*.ts",
     "src/bridge/**/*.ts",
     "src/fixtures/**/*.ts",
-    "src/prompts.ts"
+    "src/prompts.ts",
+    "src/workbench.ts"
   ]
 }

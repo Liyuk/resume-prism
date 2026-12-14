@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>resume-prism — Five Reader Spectra &amp; Probe Calibration Workbench</title>
+    <title>resume-prism — 15-Minute Zero-Upload Resume Pre-Flight Audit &amp; 5-Lens Workbench</title>
     <meta
       name="description"
-      content="Zero-upload bilingual (zh-CN/en) resume diagnostic workbench: refracts drafts across 5 reader lenses, exposes AI bloat and denominator-free metrics, generates 3-tier follow-up probes, and bridges to Liyuk/interview-compass."
+      content="100% client-side, zero-upload bilingual (zh-CN/en) resume diagnostic workbench: audit your own resume across 5 reader lenses, interactively drill L1–L3 probes &amp; revise bullets inline, export revised-resume.md and interview-defense-cheatsheet.md, and bridge to Interview Compass."
     />
     <link
       rel="icon"
@@ -21,21 +21,36 @@
           <div class="brand-row">
             <span class="prism-mark" aria-hidden="true">&#9651;</span>
             <h1 id="ui-title">resume-prism</h1>
-            <span class="badge badge-teal" id="ui-privacy-badge">100% In-Browser · Zero Upload</span>
+            <span class="badge badge-teal" id="ui-privacy-badge">100% client-side in your browser — zero server storage</span>
             <span class="badge badge-blue" id="ui-no-score-badge">Zero 0–100 Score · Zero Ghostwriting</span>
           </div>
           <p class="subtitle" id="ui-subtitle"></p>
         </div>
-        <nav class="top-links" aria-label="Language and repository links">
+        <nav class="top-links" aria-label="Language and external links">
           <div class="lang-switch" role="group" aria-label="Language toggle">
             <button type="button" class="lang-btn" id="lang-zh-btn" data-lang="zh-CN">中文</button>
             <button type="button" class="lang-btn" id="lang-en-btn" data-lang="en">EN</button>
           </div>
           <a class="top-link" id="compass-top-link" href="https://liyuk.github.io/interview-compass/" target="_blank" rel="noreferrer">Interview Compass ↗</a>
+          <a class="top-link" id="fieldnotes-top-link" href="https://liyuk.com" target="_blank" rel="noreferrer">FIELD NOTES ↗</a>
           <a class="top-link" href="https://github.com/Liyuk/resume-prism" target="_blank" rel="noreferrer">GitHub</a>
-          <a class="top-link" href="https://github.com/Liyuk/resume-prism/blob/main/docs/COMPETITIVE_LANDSCAPE.md" target="_blank" rel="noreferrer">Landscape</a>
         </nav>
       </header>
+
+      <!-- Step 1: Prominent Entry Mode Switcher & 3-Step Journey Strip -->
+      <section class="journey-bar" aria-label="Entry mode and 3-step self-audit workflow">
+        <div class="mode-switcher" role="group" aria-label="Workbench mode">
+          <button type="button" class="mode-btn active" id="mode-self-btn" data-mode="self-audit"></button>
+          <button type="button" class="mode-btn" id="mode-demos-btn" data-mode="demos"></button>
+        </div>
+        <div class="journey-steps" aria-label="3-step user journey">
+          <span class="step-pill active" id="step-pill-1"></span>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <span class="step-pill" id="step-pill-2"></span>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <span class="step-pill" id="step-pill-3"></span>
+        </div>
+      </section>
 
       <section class="invariant-strip" aria-label="Diagnostic posture summary">
         <div class="stat-card">
@@ -73,22 +88,41 @@
       </div>
 
       <div class="workbench">
-        <aside class="panel" aria-label="Resume & calibration controls">
+        <!-- Step 1 Input Console -->
+        <aside class="panel" aria-label="Step 1: Zero-upload resume input and calibration controls">
           <h2 class="panel-title">
             <span id="input-panel-heading"></span>
-            <span class="badge" id="seed-badge">Seed=20261214</span>
+            <span class="badge badge-teal" id="input-privacy-pill"></span>
           </h2>
 
-          <div class="control-group">
-            <label class="control-label" for="preset-select" id="label-preset"></label>
-            <select id="preset-select"></select>
+          <!-- Self-Audit Quick Entry Controls -->
+          <div id="self-audit-controls">
+            <div class="dropzone" id="file-dropzone" tabindex="0" role="button" aria-labelledby="dropzone-title">
+              <div class="dropzone-title" id="dropzone-title"></div>
+              <div class="dropzone-sub" id="dropzone-sub"></div>
+              <input type="file" id="file-upload" accept=".md,.txt,.json" class="sr-only-file" />
+            </div>
+
+            <div class="starter-row">
+              <button type="button" class="chip-btn" id="btn-quick-starter"></button>
+              <button type="button" class="chip-btn" id="btn-full-starter"></button>
+              <button type="button" class="chip-btn" id="btn-clear-input"></button>
+            </div>
           </div>
 
-          <div class="control-group">
-            <span class="control-label" id="label-variant"></span>
-            <div class="segmented">
-              <button type="button" class="seg-btn active" id="variant-before-btn" data-variant="before"></button>
-              <button type="button" class="seg-btn" id="variant-after-btn" data-variant="after"></button>
+          <!-- Demo Preset Controls -->
+          <div id="demo-controls" class="hidden">
+            <div class="control-group">
+              <label class="control-label" for="preset-select" id="label-preset"></label>
+              <select id="preset-select"></select>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" id="label-variant"></span>
+              <div class="segmented">
+                <button type="button" class="seg-btn active" id="variant-before-btn" data-variant="before"></button>
+                <button type="button" class="seg-btn" id="variant-after-btn" data-variant="after"></button>
+              </div>
             </div>
           </div>
 
@@ -115,10 +149,10 @@
 
           <div class="control-group">
             <label class="control-label" for="resume-input" id="label-resume-text"></label>
-            <textarea id="resume-input" rows="13" spellcheck="false"></textarea>
+            <textarea id="resume-input" rows="12" spellcheck="false"></textarea>
             <div class="file-row">
-              <input type="file" id="file-upload" accept=".md,.txt,.json" style="font-size:11px;max-width:210px;" />
               <span class="file-label" id="local-only-hint"></span>
+              <span class="badge" id="format-detected-pill">Markdown</span>
             </div>
           </div>
 
@@ -129,7 +163,7 @@
         </aside>
 
         <section class="canvas-stack" aria-live="polite">
-          <!-- Tab 1: 5 Reader Spectra + Scanner Findings + Ceiling -->
+          <!-- Tab 1: 5 Reader Spectra + Step 2 Interactive Drill & Revise Workbench + Exports -->
           <div id="view-spectra" class="canvas-stack">
             <div class="panel">
               <h2 class="panel-title">
@@ -141,12 +175,38 @@
 
             <div class="ceiling-banner" id="ceiling-banner"></div>
 
-            <div class="panel">
-              <h2 class="panel-title">
-                <span id="findings-heading"></span>
-                <span class="badge" id="findings-count-pill"></span>
-              </h2>
+            <!-- Step 2: Interactive Per-Bullet Interrogation & Live Rewrite Workbench -->
+            <div class="panel" id="step2-panel">
+              <div class="panel-title-wrap">
+                <h2 class="panel-title" style="margin-bottom:4px;">
+                  <span id="findings-heading"></span>
+                  <span class="badge" id="findings-count-pill"></span>
+                </h2>
+                <p class="subtitle" id="step2-subtitle" style="margin:0 0 10px;"></p>
+              </div>
               <div class="finding-list" id="findings-list"></div>
+
+              <!-- 1-Click Artifact Export Bar -->
+              <div class="export-bar" id="export-bar">
+                <div class="export-bar-info">
+                  <strong id="export-bar-title"></strong>
+                  <span id="export-bar-desc"></span>
+                </div>
+                <div class="export-bar-actions">
+                  <button type="button" class="btn btn-primary" id="download-revised-btn"></button>
+                  <button type="button" class="btn btn-indigo" id="download-cheatsheet-btn"></button>
+                  <button type="button" class="btn" id="toggle-export-preview-btn"></button>
+                </div>
+              </div>
+
+              <div class="export-preview-wrap hidden" id="export-preview-wrap">
+                <div class="export-preview-tabs">
+                  <button type="button" class="tab-btn active" id="preview-tab-revised" data-preview="revised">revised-resume.md</button>
+                  <button type="button" class="tab-btn" id="preview-tab-cheatsheet" data-preview="cheatsheet">interview-defense-cheatsheet.md</button>
+                  <button type="button" class="btn" id="copy-preview-btn" style="margin-left:auto;"></button>
+                </div>
+                <pre class="export-preview-pre" id="export-preview-pre"></pre>
+              </div>
             </div>
           </div>
 
@@ -189,12 +249,26 @@
               <div class="diff-columns" id="diff-columns"></div>
             </div>
           </div>
+
+          <!-- Step 3: Post-Audit Next Steps & Calibration Card -->
+          <section class="panel next-steps-card" id="step3-card" aria-label="Step 3: Next steps and calibration">
+            <div class="panel-title-wrap">
+              <h2 class="panel-title" style="margin-bottom:4px;">
+                <span id="step3-heading"></span>
+                <span class="badge badge-teal" id="step3-pill"></span>
+              </h2>
+              <p class="subtitle" id="step3-why" style="margin:0 0 12px;"></p>
+            </div>
+            <div class="next-steps-grid" id="next-steps-grid"></div>
+          </section>
         </section>
       </div>
 
       <footer class="footer-note">
         <span id="footer-boundary"></span>
         <span>
+          <a href="https://liyuk.com" target="_blank" rel="noreferrer" id="footer-fieldnotes-link">FIELD NOTES</a>
+          &middot;
           <a href="https://liyuk.com/consulting/2026/12/how-to-revise-your-resume/" target="_blank" rel="noreferrer" id="footer-essay-link"></a>
           &middot;
           <a href="https://liyuk.github.io/interview-compass/" target="_blank" rel="noreferrer">interview-compass</a>

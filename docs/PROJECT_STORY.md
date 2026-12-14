@@ -81,6 +81,16 @@ flowchart LR
 
 ![Before vs After 校准前后实测对照](./docs/screenshots/before-after-diff.webp)
 
+## 真实候选人的 15 分钟三步体检闭环（`v1.1.0`）
+
+投递高意向岗位或进入年度晋升述职前，花 15 分钟在投递前跑完三步闭环，目的很直接：**把“本来会在一轮二轮被问穿的脆弱表达”，提前在无人的本地浏览器里拆掉并改实**。
+
+1. **第 1 步 · 零上传自检入口（Self-Audit vs Demo Mode）**：打开工作台直接停在 **“审我自己的简历（100% 本地零上传）”** 模式，支持拖入 `.md` / `.txt` / `.json`（JSON Resume）、直接粘贴全文，或者一键载入 **“单条经历速检 (1–3 条)”** 与目标 JD——全过程仅在浏览器本地 `FileReader` 与前端 JS 内存中完成，零服务端存储。
+2. **第 2 步 · 逐条模拟拷打与当场改实（`Drill & Revise Bullet`）**：每条被标红的经历旁都配有交互式三层追问步进器（`L1 个人归属 -> L2 约束与替代方案 -> L3 失效模式与指标因果`）与三项自检勾选（收窄到个人切片 / 删掉空洞声明 / 说清原基线与分母）。直接在工作台内就地修改这句原文时，确定性扫描器会在每次按键后立即重算——当场看到红色警报转成绿色 `within-ceiling (KEEP)`。改完后一键导出 **`revised-resume.md`**（修订后的 Markdown 简历）和 **`interview-defense-cheatsheet.md`**（上场前 90 秒三层防露馅与指标核对速查表）。
+3. **第 3 步 · 下一步校准与人类 1v1 对齐**：把未彻底解决或最关键的弱点，直接点进匹配阶段与岗位的 **[Interview Compass](https://liyuk.github.io/interview-compass/zh/)**（重点训练 `Domain C` 指标因果与 `Domain H` 贡献归属/诚信）；需要找导师或同行做 1v1 简历与晋升校准时，一键点击 **“复制脱敏诊断摘要”**（自动掩码姓名、邮箱、电话、链接与公司名），带着五束光谱姿态与缺口清单去对齐，也可以顺手订阅 [`liyuk.com` FIELD NOTES](https://liyuk.com) 继续跟踪工程判断力笔记。
+
+![逐条交互拷打与当场改实实时转绿](./docs/screenshots/interactive-drill.webp)
+
 ## 用四组合成基准案例实测了什么
 
 为了验证规则在真实语境下不会误伤扎实写法、又能稳定拦住典型包装缺陷，我在仓库里固化了 `Seed = 20261214` 的四组中英双语样本（校招前端视频播放器、含业务线关停平调的资深前端、资深电商清结算后端、工程管理者 EM），每组各写一版“过度包装 Before”和一版“证据落地 After”。运行 `npm test` 与 `npm run build:demo` 得到的确定性对照如下：
@@ -92,7 +102,7 @@ flowchart LR
 | **Staff 电商交易后端** EN / ZH | `mid-senior` / `backend` | `3 → 0` / `2 → 0` | `4 → 0` / `6 → 0` | 拆清个人退款状态机边界与 420 万笔零重复退款/PCI 合规审计证据 |
 | **工程管理者（EM）** EN / ZH | `em` / `engineering` | `2 → 0` / `3 → 0` | `4 → 0` / `6 → 0` | 从编码流水账转为人选席位配置、28% GPU 算力预算博弈与零流失机制 |
 
-当前仓库已进入 `v1.0.0` 可运行状态（`active`）：严格 `tsc --noEmit` 通过，`node --test` 共 **12/12** 项测试（覆盖反总分/反代写硬不变量、阶段与跨界校准、`resume.json` 与合规检查、`Seed=20261214` 回归、CLI 与只读 stdio MCP 协议）全部通过，GitHub Pages 静态工作台在无头 Chrome `1440×900` 下验证零报错并产出全部双语视图与截图。
+当前仓库已进入 `v1.1.0` 可运行状态（`active`）：严格 `tsc --noEmit` 通过，`node --test` 共 **15/15** 项测试（覆盖反总分/反代写硬不变量、阶段与跨界校准、`resume.json` 与合规检查、`Seed=20261214` 回归、逐条当场改实重算、`revised-resume.md` 与 `interview-defense-cheatsheet.md` 导出、脱敏诊断摘要、CLI 与只读 stdio MCP 协议）全部通过，GitHub Pages 静态工作台在无头 Chrome `1440×900` 下验证零报错并产出中英双语全部视图与截图。
 
 ## 目前的局限与明确不做什么
 

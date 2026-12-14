@@ -1,6 +1,6 @@
 {
   "name": "resume-prism",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Zero-upload, bilingual (zh-CN/en) resume diagnostic engine: refracts resumes across 5 reader lenses, detects AI bloat and metric/attribution inflation, generates 3-tier cascading follow-up probes, and bridges directly to interview-compass — zero 0-100 scores, zero ghostwriting.",
   "license": "MIT",
   "type": "module",

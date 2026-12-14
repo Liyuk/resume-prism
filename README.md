@@ -1,18 +1,18 @@
 # resume-prism
 
 > **One resume, five distinct reader spectra — zero 0–100 scores, zero hire/reject verdicts, zero ghostwriting.**  
-> Bilingual (`zh-CN` / `en`), zero-upload diagnostic engine, CLI, read-only MCP server, and static GitHub Pages workbench built on Node 24 + strict TypeScript.
+> Bilingual (`zh-CN` / `en`), 100% client-side zero-upload diagnostic engine, interactive per-bullet drill & inline revision workbench, CLI, read-only MCP server, and static GitHub Pages app built on Node 24 + strict TypeScript.
 
 [![CI](https://github.com/Liyuk/resume-prism/actions/workflows/ci.yml/badge.svg)](https://github.com/Liyuk/resume-prism/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](./LICENSE)
 
-**[Live Workbench (GitHub Pages)](https://liyuk.github.io/resume-prism/)** · **[中文说明](./README.zh-CN.md)** · **[Competitive Landscape](./docs/COMPETITIVE_LANDSCAPE.md)** · **[Upstream Reference: Interview Compass](https://liyuk.github.io/interview-compass/)**
+**[Live Workbench (GitHub Pages)](https://liyuk.github.io/resume-prism/)** · **[中文工作台](https://liyuk.github.io/resume-prism/?lang=zh)** · **[中文说明](./README.zh-CN.md)** · **[Competitive Landscape](./docs/COMPETITIVE_LANDSCAPE.md)** · **[Upstream Reference: Interview Compass](https://liyuk.github.io/interview-compass/)**
 
 ---
 
-## Why `resume-prism` Exists
+## Why `resume-prism` Exists (15-Minute Pre-Flight Check)
 
-Most resume tools optimize for a single blurry "employer" — returning an opaque **0–100 ATS score** or auto-rewriting bullets with AI prose. In real engineering hiring, a resume passes through **five separate reader lenses** before an offer happens:
+Most resume tools optimize for a single blurry "employer" — returning an opaque **0–100 ATS score** or auto-rewriting bullets with AI prose. In real engineering hiring or promotion reviews, a resume passes through **five separate reader lenses** before an offer happens:
 
 1. **HR / Initial Screener** — baseline keyword fit, career move rationale, and team supply-and-demand calibration.
 2. **Fundamentals Interviewer** — whether mechanisms hold underneath resume keywords (the *"Video Player Test"*: codecs, multi-tab CPU/memory limits, virtualization, GC).
@@ -20,9 +20,26 @@ Most resume tools optimize for a single blurry "employer" — returning an opaqu
 4. **Direct Hiring Manager** — immediate bottleneck fit and shifting from *Jira execution logs* to *Business Value Chain → Verifiable Tech Metric*.
 5. **Skip-Level Leader** — headroom, decision boundaries, EM resource mobilization (people, budgets, hardware/compute), and crossover reality checks.
 
-AI-rewritten resumes routinely pass an automated scorer while collapsing two follow-up questions deep in live interviews. `resume-prism` acts as an **adversarial pre-application mirror** that surfaces fragility before you apply and connects weak spots straight into [`Liyuk/interview-compass`](https://liyuk.github.io/interview-compass/).
+AI-rewritten resumes routinely pass an automated scorer while collapsing two follow-up questions deep in live interviews. `resume-prism` is designed as a **15-minute pre-application / pre-promo-review self-audit**: surface fragility before you send, drill your own bullets aloud, narrow ungrounded claims inline inside the **20%–30% editing ceiling**, and take the surviving claims straight into [`Liyuk/interview-compass`](https://liyuk.github.io/interview-compass/).
 
-![Resume Prism Five Reader Spectra Workbench](./docs/screenshots/hero.png)
+![Resume Prism 15-Minute Zero-Upload Self-Audit Workbench](./docs/screenshots/hero.png)
+
+---
+
+## The 3-Step Real Job-Seeker Journey (`v1.1.0`)
+
+1. **Step 1 · 15-Minute Zero-Upload Self-Audit Entry (`Audit My Own Resume (Zero Upload)` vs `Explore 4 Before/After Demos`)**
+   - Drag and drop `.md`, `.txt`, or `.json` (JSON Resume), paste a full resume, or click **Quick 1–3 Bullet Check** + optional **Target JD** — parsed **100% client-side in your browser with zero server storage**.
+2. **Step 2 · Interactive Per-Bullet Interrogation (`Drill & Revise Bullet`) & 1-Click Exports**
+   - On every flagged bullet, step interactively through `L1 Ownership -> L2 Constraint & Trade-off -> L3 Failure Mode & Metric Causality` with proof checkboxes (*"I narrowed scope to my exact slice"*, *"Cut ungrounded claim"*, *"I can state the denominator & baseline"*).
+   - **Edit that exact bullet inline**: the deterministic scanner re-runs live on every edit so red risk flags visibly turn green (`within-ceiling`) without leaving the page.
+   - Export **`revised-resume.md`** (your inline-edited Markdown resume) and **`interview-defense-cheatsheet.md`** (pre-call L1–L3 probes + baselines/denominators to verify before dialing in) in 1 click.
+3. **Step 3 · Next Steps & Calibration**
+   - Jump straight to matched deep-link drills in **[Interview Compass](https://liyuk.github.io/interview-compass/)** (`Domain C` metrics causality, `Domain H` attribution & integrity, matched stage/role).
+   - **Copy Sanitized Diagnostic Packet** (PII stripped) for a human mentor or 1v1 Resume/Promo Calibration review.
+   - Follow **[FIELD NOTES (`liyuk.com`)](https://liyuk.com)** and [*How to Revise Your Resume*](https://liyuk.com/consulting/2026/12/how-to-revise-your-resume/).
+
+![Interactive Per-Bullet Drill & Inline Revision Turning Green](./docs/screenshots/interactive-drill.png)
 
 ---
 
@@ -36,20 +53,18 @@ flowchart LR
     Parser --> Lenses["5 Reader Spectra (Zero Composite Score)"]
     Scanner --> Lenses
     Triage --> Probes["3-Tier Cascading Probes (L1 -> L2 -> L3)"]
+    Probes --> Inline["Interactive Bullet Drill & Live Inline Revision"]
+    Inline --> Exports["revised-resume.md + interview-defense-cheatsheet.md"]
     Scanner --> Bridge["Static Interview Compass Bridge (Domains A-H)"]
-    Probes --> Brief["Zero-Ghostwriting Defense Brief"]
-    Bridge --> Brief
+    Bridge --> Packet["Sanitized 1v1 Diagnostic Packet"]
 ```
 
 ### Core Capabilities
 
 - **Five Reader Spectra Diagnostic Engine ([`src/engine/lenses.ts`](./src/engine/lenses.ts)):** Evaluates every resume separately for `HR/Screener`, `Fundamentals`, `Cross-Check`, `Direct Hiring Manager`, and `Skip-Level Leader` — calibrated by target stage (`Intern`, `Campus / New Grad`, `Mid-Senior IC`, `Engineering Manager`) plus toggles for `Non-Linear / Gap History` and `Hobby-to-Pro Crossover`.
 - **Deterministic Anti-AI-Bloat & Metric-Provenance Scanner ([`src/engine/scanner.ts`](./src/engine/scanner.ts)):** Bilingual `zh-CN` + `en` rules catching solo-hero scope inflation, denominator-free `%` / multipliers (with honest stability/reproducibility fallbacks), chronological execution logs, stage mismatches, AI clichés, section bloat, and the **20%–30% Editing Ceiling**. Never offers 1-click AI bullet rewrites.
-- **3-Tier Cascading Probe Generator ([`src/engine/probes.ts`](./src/engine/probes.ts)):** Generates progressive `L1 Context & Ownership -> L2 Constraint & Alternative Considered -> L3 Failure Mode & Metric Causality` trees for top load-bearing bullets while keeping architectural trade-offs off the resume page.
+- **Interactive Drill, Live Inline Revision & Local Exports ([`src/workbench.ts`](./src/workbench.ts), [`src/engine/probes.ts`](./src/engine/probes.ts)):** Generates `L1 -> L2 -> L3` probe trees for every flagged bullet, supports live per-bullet re-scoring during inline editing (`applyInlineBulletRevision`, `inspectSingleBullet`), and builds `revised-resume.md`, `interview-defense-cheatsheet.md`, and PII-sanitized mentor diagnostic packets.
 - **Static `interview-compass` Bridge ([`src/bridge/interview-compass.ts`](./src/bridge/interview-compass.ts)):** Maps gaps to verified `Liyuk/interview-compass` `A–H` capability domains (highlighting Domain `C` metrics causality and Domain `H` attribution/integrity/boundaries), `1–4` evidence anchor mirrors, live bilingual URLs, and a copyable Defense Brief.
-- **Zero-Upload Browser Workbench ([`docs/index.html`](./docs/index.html)):** Runs the compiled TypeScript engine 100% locally in-browser (`FileReader` only, zero CDN deps, instant `?lang=zh` / `?lang=en` switcher, 4 `Seed=20261214` Before/After presets).
-
-![3-Tier Cascading Probes and Triage](./docs/screenshots/probes-and-triage.png)
 
 ---
 
@@ -62,7 +77,7 @@ git clone https://github.com/Liyuk/resume-prism.git
 cd resume-prism
 npm ci
 
-# Run typecheck, unit/CLI/MCP tests, and static workbench build
+# Run typecheck, unit/CLI/MCP tests (15/15 passing), and static workbench build
 npm run typecheck
 npm test
 npm run build:demo

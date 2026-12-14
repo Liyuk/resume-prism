@@ -115,6 +115,88 @@ function selectDomainPack(bullet, context) {
         }),
     };
 }
+export function buildBulletProbeTree(bullet, bfs, triageAction, context) {
+    const pack = selectDomainPack(bullet, context);
+    const metricSpans = bullet.metrics.map((m) => m.raw);
+    const hasMetricIssue = bfs.some((f) => f.ruleId === 'denominator-free-metric');
+    const hasAttrIssue = bfs.some((f) => f.ruleId === 'attribution-inflation');
+    const l1Question = {
+        zh: [
+            `当时你接手前系统/项目处于什么状态？团队一共几人、其他成员各自负责哪几块，哪一具体决策和实现边界是你本人独立承担的？`,
+            hasMetricIssue
+                ? `针对你写的数字（${metricSpans.join('、')}）：改造前基线原值是多少、分母和统计窗口多大、同类行业正常基线在什么区间？`
+                : '',
+        ]
+            .filter(Boolean)
+            .join(' '),
+        en: [
+            `What state was the system/project in before you touched it? How many engineers were on the team, what did teammates own, and which exact module or decision boundary did you personally own?`,
+            hasMetricIssue
+                ? `Regarding your metric (${metricSpans.join(', ')}): what were the pre-change baseline, exact denominator, sample window, and industry norm?`
+                : '',
+        ]
+            .filter(Boolean)
+            .join(' '),
+    };
+    const l1Probe = {
+        tier: 'L1',
+        tierLabel: { zh: 'L1 · 背景与个人归属（交叉面校验）', en: 'L1 · Context & Ownership (Cross-Check)' },
+        lensOwner: { zh: '交叉验证面试官（Lens 3）', en: 'Cross-Check Interviewer (Lens 3)' },
+        question: l1Question,
+        whatItExposes: {
+            zh: hasAttrIssue
+                ? '直接拆解“团队成果写成个人主导”的边界；如果讲不清同行做了什么，个人贡献可信度立刻归零。'
+                : '锁定项目起点与团队分工，避免后两轮追问陷入模糊归因。',
+            en: hasAttrIssue
+                ? 'Directly separates team accomplishments from personal ownership; inability to name peer boundaries collapses credibility.'
+                : 'Establishes pre-existing state and peer boundaries before diving into mechanism depth.',
+        },
+        triggeredBy: [
+            ...(bullet.authorityVerbs.length ? bullet.authorityVerbs : []),
+            ...(metricSpans.length ? metricSpans : ['ownership-baseline']),
+        ],
+    };
+    const l2Probe = {
+        tier: 'L2',
+        tierLabel: { zh: 'L2 · 约束条件与替代方案（基础面深挖）', en: 'L2 · Constraint & Alternative Considered (Fundamentals)' },
+        lensOwner: { zh: '基础面面试官（Lens 2）', en: 'Fundamentals Interviewer (Lens 2)' },
+        question: pack.l2Mechanism(bullet),
+        whatItExposes: pack.l2Exposes,
+        triggeredBy: bullet.techTerms.length ? bullet.techTerms.slice(0, 5) : [pack.id],
+    };
+    const l3Probe = {
+        tier: 'L3',
+        tierLabel: { zh: 'L3 · 失效模式与指标因果（主管与跨级面）', en: 'L3 · Failure Mode & Metric Causality (HM & Skip-Level)' },
+        lensOwner: { zh: '直属主管 & 跨级领导（Lens 4 / 5）', en: 'Hiring Manager & Skip-Level (Lens 4 / 5)' },
+        question: pack.l3Failure(bullet),
+        whatItExposes: {
+            zh: '检验你是否真正见过线上故障与业务反指标，还是只停留在纸面结果叙事。',
+            en: 'Tests whether you faced real production edge cases and isolated causality along the business value chain.',
+        },
+        triggeredBy: bfs.length ? bfs.map((f) => f.ruleId) : ['value-chain-causality'],
+    };
+    return {
+        bulletId: bullet.id,
+        line: bullet.line,
+        bulletText: bullet.cleanText,
+        triageAction,
+        domainPackId: pack.id,
+        domainPackLabel: pack.label,
+        probes: [l1Probe, l2Probe, l3Probe],
+        defenseReminder: {
+            zh: '视频播放器原则：上面这些选型细节、替代方案与故障取舍“不要硬塞满简历纸面”，简历只写干净可核验的结果钩子，把三层追问留到 90 秒现场拆解。',
+            en: 'Video Player Rule: keep rejected alternatives and deep trade-offs OFF the resume page; plant a clean outcome hook and hold this 3-tier defense ready for a 90s live probe.',
+        },
+        selfCheckPrompt: {
+            zh: triageAction === 'keep'
+                ? '自检：能否不看稿在 90 秒内连续答穿 L1 -> L2 -> L3？如果 L2/L3 卡住，说明纸面表述仍需收窄。'
+                : '自检：先按上面三层追问口头答一遍；凡是答不上口径或细节的那半句，立即从简历删掉或收窄。',
+            en: triageAction === 'keep'
+                ? 'Self-test: can you defend L1 -> L2 -> L3 in 90s without notes? If L2/L3 stalls, narrow the claim on paper.'
+                : 'Self-test: answer L1 -> L2 -> L3 aloud first; any clause whose baseline or mechanism stalls must be narrowed or cut.',
+        },
+    };
+}
 export function generateCascadingProbes(parsed, findings, triage, context, limit = 4) {
     const findingsByBullet = new Map();
     for (const f of findings) {
@@ -122,9 +204,6 @@ export function generateCascadingProbes(parsed, findings, triage, context, limit
         list.push(f);
         findingsByBullet.set(f.bulletId, list);
     }
-    const triageByBullet = new Map();
-    for (const t of triage)
-        triageByBullet.set(t.bulletId, t);
     const bulletById = new Map();
     for (const b of parsed.bullets)
         bulletById.set(b.id, b);
@@ -143,85 +222,6 @@ export function generateCascadingProbes(parsed, findings, triage, context, limit
     return candidates.map((item) => {
         const bullet = bulletById.get(item.bulletId);
         const bfs = findingsByBullet.get(item.bulletId) ?? [];
-        const pack = selectDomainPack(bullet, context);
-        const metricSpans = bullet.metrics.map((m) => m.raw);
-        const hasMetricIssue = bfs.some((f) => f.ruleId === 'denominator-free-metric');
-        const hasAttrIssue = bfs.some((f) => f.ruleId === 'attribution-inflation');
-        const l1Question = {
-            zh: [
-                `当时你接手前系统/项目处于什么状态？团队一共几人、其他成员各自负责哪几块，哪一具体决策和实现边界是你本人独立承担的？`,
-                hasMetricIssue
-                    ? `针对你写的数字（${metricSpans.join('、')}）：改造前基线原值是多少、分母和统计窗口多大、同类行业正常基线在什么区间？`
-                    : '',
-            ]
-                .filter(Boolean)
-                .join(' '),
-            en: [
-                `What state was the system/project in before you touched it? How many engineers were on the team, what did teammates own, and which exact module or decision boundary did you personally own?`,
-                hasMetricIssue
-                    ? `Regarding your metric (${metricSpans.join(', ')}): what were the pre-change baseline, exact denominator, sample window, and industry norm?`
-                    : '',
-            ]
-                .filter(Boolean)
-                .join(' '),
-        };
-        const l1Probe = {
-            tier: 'L1',
-            tierLabel: { zh: 'L1 · 背景与个人归属（交叉面校验）', en: 'L1 · Context & Ownership (Cross-Check)' },
-            lensOwner: { zh: '交叉验证面试官（Lens 3）', en: 'Cross-Check Interviewer (Lens 3)' },
-            question: l1Question,
-            whatItExposes: {
-                zh: hasAttrIssue
-                    ? '直接拆解“团队成果写成个人主导”的边界；如果讲不清同行做了什么，个人贡献可信度立刻归零。'
-                    : '锁定项目起点与团队分工，避免后两轮追问陷入模糊归因。',
-                en: hasAttrIssue
-                    ? 'Directly separates team accomplishments from personal ownership; inability to name peer boundaries collapses credibility.'
-                    : 'Establishes pre-existing state and peer boundaries before diving into mechanism depth.',
-            },
-            triggeredBy: [
-                ...(bullet.authorityVerbs.length ? bullet.authorityVerbs : []),
-                ...(metricSpans.length ? metricSpans : ['ownership-baseline']),
-            ],
-        };
-        const l2Probe = {
-            tier: 'L2',
-            tierLabel: { zh: 'L2 · 约束条件与替代方案（基础面深挖）', en: 'L2 · Constraint & Alternative Considered (Fundamentals)' },
-            lensOwner: { zh: '基础面面试官（Lens 2）', en: 'Fundamentals Interviewer (Lens 2)' },
-            question: pack.l2Mechanism(bullet),
-            whatItExposes: pack.l2Exposes,
-            triggeredBy: bullet.techTerms.length ? bullet.techTerms.slice(0, 5) : [pack.id],
-        };
-        const l3Probe = {
-            tier: 'L3',
-            tierLabel: { zh: 'L3 · 失效模式与指标因果（主管与跨级面）', en: 'L3 · Failure Mode & Metric Causality (HM & Skip-Level)' },
-            lensOwner: { zh: '直属主管 & 跨级领导（Lens 4 / 5）', en: 'Hiring Manager & Skip-Level (Lens 4 / 5)' },
-            question: pack.l3Failure(bullet),
-            whatItExposes: {
-                zh: '检验你是否真正见过线上故障与业务反指标，还是只停留在纸面结果叙事。',
-                en: 'Tests whether you faced real production edge cases and isolated causality along the business value chain.',
-            },
-            triggeredBy: bfs.length ? bfs.map((f) => f.ruleId) : ['value-chain-causality'],
-        };
-        return {
-            bulletId: bullet.id,
-            line: bullet.line,
-            bulletText: bullet.cleanText,
-            triageAction: item.action,
-            domainPackId: pack.id,
-            domainPackLabel: pack.label,
-            probes: [l1Probe, l2Probe, l3Probe],
-            defenseReminder: {
-                zh: '视频播放器原则：上面这些选型细节、替代方案与故障取舍“不要硬塞满简历纸面”，简历只写干净可核验的结果钩子，把三层追问留到 90 秒现场拆解。',
-                en: 'Video Player Rule: keep rejected alternatives and deep trade-offs OFF the resume page; plant a clean outcome hook and hold this 3-tier defense ready for a 90s live probe.',
-            },
-            selfCheckPrompt: {
-                zh: item.action === 'keep'
-                    ? '自检：能否不看稿在 90 秒内连续答穿 L1 -> L2 -> L3？如果 L2/L3 卡住，说明纸面表述仍需收窄。'
-                    : '自检：先按上面三层追问口头答一遍；凡是答不上口径或细节的那半句，立即从简历删掉或收窄。',
-                en: item.action === 'keep'
-                    ? 'Self-test: can you defend L1 -> L2 -> L3 in 90s without notes? If L2/L3 stalls, narrow the claim on paper.'
-                    : 'Self-test: answer L1 -> L2 -> L3 aloud first; any clause whose baseline or mechanism stalls must be narrowed or cut.',
-            },
-        };
+        return buildBulletProbeTree(bullet, bfs, item.action, context);
     });
 }
