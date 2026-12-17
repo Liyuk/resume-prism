@@ -10,9 +10,23 @@ import {
   analyzeResume,
   buildExternalCalibrationPrompt,
   compareRevisions,
+  extractTextFromPdfBytes,
   getPresetById,
   pickText,
 } from '../src/index.ts';
+
+async function readResumeInputFile(filePath) {
+  const resolved = path.resolve(filePath);
+  if (resolved.toLowerCase().endsWith('.pdf')) {
+    const bytes = await readFile(resolved);
+    const extracted = await extractTextFromPdfBytes(bytes);
+    if (!extracted.hasTextLayer || !extracted.text.trim()) {
+      throw new Error(`No selectable text layer found in PDF: ${filePath}`);
+    }
+    return extracted.text;
+  }
+  return readFile(resolved, 'utf8');
+}
 
 function parseArgs(argv) {
   const flags = {};
@@ -43,7 +57,7 @@ function getLocale(flags) {
 async function resolveInputText(flags, defaultVariant = 'before') {
   const locale = getLocale(flags);
   if (typeof flags.file === 'string') {
-    const text = await readFile(path.resolve(flags.file), 'utf8');
+    const text = await readResumeInputFile(flags.file);
     return {
       text,
       jdText: typeof flags.jd === 'string' ? await readFile(path.resolve(flags.jd), 'utf8') : undefined,
@@ -342,8 +356,8 @@ async function main() {
     let jdText;
 
     if (typeof flags.before === 'string' && typeof flags.after === 'string') {
-      beforeText = await readFile(path.resolve(flags.before), 'utf8');
-      afterText = await readFile(path.resolve(flags.after), 'utf8');
+      beforeText = await readResumeInputFile(flags.before);
+      afterText = await readResumeInputFile(flags.after);
     } else {
       const preset = getPresetById(typeof flags.preset === 'string' ? flags.preset : 'campus-new-grad');
       beforeText = locale === 'en' ? preset.before.en : preset.before.zh;

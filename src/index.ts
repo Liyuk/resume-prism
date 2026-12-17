@@ -13,6 +13,20 @@ import { generateCascadingProbes } from './engine/probes.ts';
 import { scanResume } from './engine/scanner.ts';
 import { SYNTHETIC_PRESETS, SYNTHETIC_SEED, getPresetById } from './fixtures/seed-20261214.ts';
 import { analyzeJdAlignment, parseResume } from './parser.ts';
+import {
+  extractTextFromPdfBytes,
+  reconstructPdfPageRows,
+  reconstructPdfResumeText,
+} from './pdf.ts';
+import type {
+  PdfExtractOptions,
+  PdfExtractionResult,
+  PdfJsDocumentProxy,
+  PdfJsModuleLike,
+  PdfPageInput,
+  PdfPositionedItem,
+  PdfRawTextItem,
+} from './pdf.ts';
 import { buildExternalCalibrationPrompt } from './prompts.ts';
 import {
   FULL_RESUME_STARTER,
@@ -42,6 +56,13 @@ export * from './types.ts';
 export type {
   BulletDrillChecklist,
   InlineRevisionResult,
+  PdfExtractOptions,
+  PdfExtractionResult,
+  PdfJsDocumentProxy,
+  PdfJsModuleLike,
+  PdfPageInput,
+  PdfPositionedItem,
+  PdfRawTextItem,
   SingleBulletAudit,
 };
 export {
@@ -59,11 +80,14 @@ export {
   buildInterviewDefenseCheatsheet,
   buildSanitizedDiagnosticPacket,
   exportRevisedResumeMarkdown,
+  extractTextFromPdfBytes,
   getPresetById,
   inspectSingleBullet,
   normalizeRoleId,
   normalizeStageId,
   pickText,
+  reconstructPdfPageRows,
+  reconstructPdfResumeText,
   sanitizeTextForMentorReview,
 };
 

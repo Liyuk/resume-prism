@@ -18,6 +18,7 @@
     "src/index.ts",
     "src/types.ts",
     "src/parser.ts",
+    "src/pdf.ts",
     "src/engine/**/*.ts",
     "src/bridge/**/*.ts",
     "src/fixtures/**/*.ts",

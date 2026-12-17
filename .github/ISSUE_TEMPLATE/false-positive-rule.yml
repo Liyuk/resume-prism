@@ -1,0 +1,55 @@
+name: Rule False Positive / Calibration Gap
+description: Report a false-positive scanner flag or missed inflation pattern using a synthetic/redacted bullet
+title: "[Rule Calibration]: "
+labels: ["rule-calibration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please **scrub all personal info** (names, emails, real company names) before pasting any resume snippet. Use a synthetic example whenever possible.
+  - type: dropdown
+    id: rule-id
+    attributes:
+      label: Scanner Rule ID
+      options:
+        - attribution-inflation
+        - denominator-free-metric
+        - execution-log
+        - stage-mismatch
+        - ai-veneer-ceiling
+        - section-bloat
+        - non-linear-narrative
+        - hobby-boundary-gap
+        - pdf-bullet-reconstruction
+    validations:
+      required: true
+  - type: dropdown
+    id: context
+    attributes:
+      label: Target Stage & Locale
+      options:
+        - "intern / zh-CN"
+        - "intern / en"
+        - "campus / zh-CN"
+        - "campus / en"
+        - "mid-senior / zh-CN"
+        - "mid-senior / en"
+        - "em / zh-CN"
+        - "em / en"
+    validations:
+      required: true
+  - type: textarea
+    id: bullet
+    attributes:
+      label: Redacted / Synthetic Bullet Snippet
+      description: Paste 1–3 synthetic lines that triggered (or missed) the rule.
+      placeholder: "- Personally owned the payment retry queue across 500k orders over 90 days..."
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Expected vs Actual Diagnostic & Rationale
+      description: Why should this phrasing pass (or be flagged) under the 5 reader lenses?
+    validations:
+      required: true

@@ -1,7 +1,7 @@
 {
   "name": "resume-prism",
-  "version": "1.1.0",
-  "description": "Zero-upload, bilingual (zh-CN/en) resume diagnostic engine: refracts resumes across 5 reader lenses, detects AI bloat and metric/attribution inflation, generates 3-tier cascading follow-up probes, and bridges directly to interview-compass — zero 0-100 scores, zero ghostwriting.",
+  "version": "1.2.0",
+  "description": "Zero-upload, bilingual (zh-CN/en) PDF & Markdown resume diagnostic engine: refracts resumes across 5 reader lenses, detects AI bloat and metric/attribution inflation, generates 3-tier cascading follow-up probes, and bridges directly to interview-compass — zero 0-100 scores, zero ghostwriting.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -11,16 +11,28 @@
     "resume-prism": "./bin/resume-prism.mjs"
   },
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./pdf": "./src/pdf.ts"
   },
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts",
     "build:demo": "tsc -p tsconfig.demo.json && node scripts/build-demo.ts",
-    "check": "npm run typecheck && npm test && npm run build:demo"
+    "check": "npm run typecheck && npm test && npm run build:demo && npm pack --dry-run"
   },
   "keywords": [
     "resume",
+    "pdf-parser",
+    "json-resume",
     "interview-prep",
     "engineering-hiring",
     "diagnostic",
@@ -32,6 +44,13 @@
   "repository": {
     "type": "git",
     "url": "https://github.com/Liyuk/resume-prism.git"
+  },
+  "homepage": "https://liyuk.github.io/resume-prism/",
+  "bugs": {
+    "url": "https://github.com/Liyuk/resume-prism/issues"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

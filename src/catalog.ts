@@ -8,7 +8,7 @@ import type {
   TargetRoleProfile,
 } from './types.ts';
 
-export const ENGINE_VERSION = '1.1.0';
+export const ENGINE_VERSION = '1.2.0';
 
 export const STAGE_PROFILES: Record<StageId, StageProfile> = {
   intern: {

@@ -2,6 +2,22 @@
 
 All notable changes to `resume-prism` are documented in this file.
 
+## [1.2.0] - 2026-12-17
+
+### Added
+- **100% Browser-Local PDF Resume Parsing (`src/pdf.ts`, `docs/vendor/pdfjs/`, `bin/resume-prism.mjs`):**
+  - Installed `pdfjs-dist` (`^6.5.438`) and vendored static ESM (`pdf.min.mjs`) + worker (`pdf.worker.min.mjs`) directly into `docs/vendor/pdfjs/` (zero external CDN, works offline and on GitHub Pages).
+  - Implemented coordinate-based `(y, x)` reading-order & wrapped-bullet reconstruction (`reconstructPdfPageRows`, `reconstructPdfResumeText`, `extractTextFromPdfBytes`) normalizing PDF bullet glyphs (`•`, `●`, `*`, `-`), section headers, and CJK/English spacing before feeding into the 5-lens scanner.
+  - Updated the Step 1 dropzone & file picker in `docs/index.html` + `docs/app.js` to accept `.pdf`, `.md`, `.txt`, and `.json` with bilingual progress, page/bullet extraction summaries, and image-only PDF error guidance.
+  - Extended CLI `analyze` and `compare` commands to accept `.pdf` inputs directly.
+- **Automated PDF Verification (`tests/fixtures/sample-resume.pdf`, `tests/pdf-parser.test.ts`):** Added a synthetic multi-line PDF fixture and unit/CLI tests verifying `(y, x)` coordinate sorting, bullet reconstruction, and 5-lens diagnostic output (`18/18` passing).
+- **OSS & npm Packaging (`package.json`, `CONTRIBUTING.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/`):** Added `files` whitelist (excluding `docs/screenshots/`, `tests/`, `.github/`), `exports` (`"."`, `"./pdf"`), `homepage`, `bugs`, tailored `CONTRIBUTING.md` & `SECURITY.md`, structured issue forms (`false-positive-rule.yml`, `bug-report.yml`, `config.yml`), and CI `npm pack --dry-run` verification.
+
+### Changed
+- **Manuscript & Red-Pen Editorial Review Visual Identity (`docs/styles.css`, `docs/index.html`, `docs/app.js`):**
+  - Restyled away from generic blue SaaS cards into an ivory paper (`#FDFBF7`), crisp charcoal ink (`#1A1D21`), editor red-pen (`#C0392B`), and forest ink (`#2D6A4F`) editorial review desk with serif headings and mono annotation stamps.
+  - Removed developer-oriented `Seed=20261214` clutter from primary hero chrome and tucked the 4 Before/After case studies cleanly behind the demo switcher so **"Audit My Own PDF / Markdown Resume"** is the primary hero flow.
+
 ## [1.1.0] - 2026-12-14
 
 ### Added

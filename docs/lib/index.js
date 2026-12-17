@@ -5,10 +5,11 @@ import { generateCascadingProbes } from "./engine/probes.js";
 import { scanResume } from "./engine/scanner.js";
 import { SYNTHETIC_PRESETS, SYNTHETIC_SEED, getPresetById } from "./fixtures/seed-20261214.js";
 import { analyzeJdAlignment, parseResume } from "./parser.js";
+import { extractTextFromPdfBytes, reconstructPdfPageRows, reconstructPdfResumeText, } from "./pdf.js";
 import { buildExternalCalibrationPrompt } from "./prompts.js";
 import { FULL_RESUME_STARTER, QUICK_BULLET_STARTER, applyInlineBulletRevision, buildAllBulletProbeTrees, buildInterviewDefenseCheatsheet, buildSanitizedDiagnosticPacket, exportRevisedResumeMarkdown, inspectSingleBullet, sanitizeTextForMentorReview, } from "./workbench.js";
 export * from "./types.js";
-export { COMPASS_DOMAINS, ENGINE_VERSION, FULL_RESUME_STARTER, QUICK_BULLET_STARTER, ROLE_PROFILES, STAGE_PROFILES, SYNTHETIC_PRESETS, SYNTHETIC_SEED, applyInlineBulletRevision, buildAllBulletProbeTrees, buildExternalCalibrationPrompt, buildInterviewDefenseCheatsheet, buildSanitizedDiagnosticPacket, exportRevisedResumeMarkdown, getPresetById, inspectSingleBullet, normalizeRoleId, normalizeStageId, pickText, sanitizeTextForMentorReview, };
+export { COMPASS_DOMAINS, ENGINE_VERSION, FULL_RESUME_STARTER, QUICK_BULLET_STARTER, ROLE_PROFILES, STAGE_PROFILES, SYNTHETIC_PRESETS, SYNTHETIC_SEED, applyInlineBulletRevision, buildAllBulletProbeTrees, buildExternalCalibrationPrompt, buildInterviewDefenseCheatsheet, buildSanitizedDiagnosticPacket, exportRevisedResumeMarkdown, extractTextFromPdfBytes, getPresetById, inspectSingleBullet, normalizeRoleId, normalizeStageId, pickText, reconstructPdfPageRows, reconstructPdfResumeText, sanitizeTextForMentorReview, };
 export function analyzeResume(input) {
     const stage = normalizeStageId(input.stage ?? 'mid-senior');
     const role = normalizeRoleId(input.role ?? 'engineering');

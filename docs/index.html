@@ -3,26 +3,26 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>resume-prism — 15-Minute Zero-Upload Resume Pre-Flight Audit &amp; 5-Lens Workbench</title>
+    <title>resume-prism — Local PDF &amp; Markdown Resume Red-Pen Audit Workbench</title>
     <meta
       name="description"
-      content="100% client-side, zero-upload bilingual (zh-CN/en) resume diagnostic workbench: audit your own resume across 5 reader lenses, interactively drill L1–L3 probes &amp; revise bullets inline, export revised-resume.md and interview-defense-cheatsheet.md, and bridge to Interview Compass."
+      content="100% browser-local, zero-upload bilingual (zh-CN/en) PDF &amp; Markdown resume diagnostic workbench: refract your draft across 5 reader lenses, drill L1–L3 probes &amp; revise bullets inline, and export your revised resume and interview defense cheat sheet."
     />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpolygon points='16,6 26,24 6,24' fill='none' stroke='%23ffffff' stroke-width='2.4'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23FDFBF7' stroke='%23C0392B' stroke-width='2.2'/%3E%3Cpolygon points='16,6 25,24 7,24' fill='none' stroke='%231A1D21' stroke-width='2.2'/%3E%3Cline x1='16' y1='11' x2='25' y2='24' stroke='%23C0392B' stroke-width='1.8'/%3E%3C/svg%3E"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <main class="shell">
       <header class="topbar">
-        <div>
+        <div class="masthead-left">
           <div class="brand-row">
             <span class="prism-mark" aria-hidden="true">&#9651;</span>
             <h1 id="ui-title">resume-prism</h1>
-            <span class="badge badge-teal" id="ui-privacy-badge">100% client-side in your browser — zero server storage</span>
-            <span class="badge badge-blue" id="ui-no-score-badge">Zero 0–100 Score · Zero Ghostwriting</span>
+            <span class="stamp stamp-forest" id="ui-privacy-badge">100% local in your browser — zero upload</span>
+            <span class="stamp stamp-red" id="ui-no-score-badge">Zero 0–100 Score · Zero Ghostwriting</span>
           </div>
           <p class="subtitle" id="ui-subtitle"></p>
         </div>
@@ -37,22 +37,22 @@
         </nav>
       </header>
 
-      <!-- Step 1: Prominent Entry Mode Switcher & 3-Step Journey Strip -->
-      <section class="journey-bar" aria-label="Entry mode and 3-step self-audit workflow">
+      <!-- Step 1: Primary Self-Audit Hero Flow & Tucked Case Study Switcher -->
+      <section class="journey-bar" aria-label="Entry mode and 3-step editorial audit workflow">
         <div class="mode-switcher" role="group" aria-label="Workbench mode">
           <button type="button" class="mode-btn active" id="mode-self-btn" data-mode="self-audit"></button>
-          <button type="button" class="mode-btn" id="mode-demos-btn" data-mode="demos"></button>
+          <button type="button" class="mode-btn mode-btn-secondary" id="mode-demos-btn" data-mode="demos"></button>
         </div>
         <div class="journey-steps" aria-label="3-step user journey">
           <span class="step-pill active" id="step-pill-1"></span>
-          <span class="step-arrow" aria-hidden="true">→</span>
+          <span class="step-arrow" aria-hidden="true">/</span>
           <span class="step-pill" id="step-pill-2"></span>
-          <span class="step-arrow" aria-hidden="true">→</span>
+          <span class="step-arrow" aria-hidden="true">/</span>
           <span class="step-pill" id="step-pill-3"></span>
         </div>
       </section>
 
-      <section class="invariant-strip" aria-label="Diagnostic posture summary">
+      <section class="invariant-strip" aria-label="Diagnostic ledger summary">
         <div class="stat-card">
           <div class="stat-label" id="kpi-label-1"></div>
           <div class="stat-value" id="kpi-value-1"></div>
@@ -88,20 +88,28 @@
       </div>
 
       <div class="workbench">
-        <!-- Step 1 Input Console -->
-        <aside class="panel" aria-label="Step 1: Zero-upload resume input and calibration controls">
+        <!-- Step 1 Manuscript Desk Input Console -->
+        <aside class="panel manuscript-aside" aria-label="Step 1: Local PDF and Markdown resume input">
           <h2 class="panel-title">
             <span id="input-panel-heading"></span>
-            <span class="badge badge-teal" id="input-privacy-pill"></span>
+            <span class="stamp stamp-forest" id="input-privacy-pill"></span>
           </h2>
 
           <!-- Self-Audit Quick Entry Controls -->
           <div id="self-audit-controls">
             <div class="dropzone" id="file-dropzone" tabindex="0" role="button" aria-labelledby="dropzone-title">
+              <div class="dropzone-badges" aria-hidden="true">
+                <span class="mono-tag tag-red">PDF</span>
+                <span class="mono-tag">MD</span>
+                <span class="mono-tag">TXT</span>
+                <span class="mono-tag">JSON</span>
+              </div>
               <div class="dropzone-title" id="dropzone-title"></div>
               <div class="dropzone-sub" id="dropzone-sub"></div>
-              <input type="file" id="file-upload" accept=".md,.txt,.json" class="sr-only-file" />
+              <input type="file" id="file-upload" accept=".pdf,.md,.markdown,.txt,.json,application/pdf" class="sr-only-file" />
             </div>
+
+            <div class="file-status hidden" id="file-status-banner" role="status" aria-live="polite"></div>
 
             <div class="starter-row">
               <button type="button" class="chip-btn" id="btn-quick-starter"></button>
@@ -110,7 +118,7 @@
             </div>
           </div>
 
-          <!-- Demo Preset Controls -->
+          <!-- Demo Case Study Controls (Tucked behind secondary mode) -->
           <div id="demo-controls" class="hidden">
             <div class="control-group">
               <label class="control-label" for="preset-select" id="label-preset"></label>
@@ -152,7 +160,7 @@
             <textarea id="resume-input" rows="12" spellcheck="false"></textarea>
             <div class="file-row">
               <span class="file-label" id="local-only-hint"></span>
-              <span class="badge" id="format-detected-pill">Markdown</span>
+              <span class="mono-tag" id="format-detected-pill">Markdown / Text</span>
             </div>
           </div>
 
@@ -163,12 +171,12 @@
         </aside>
 
         <section class="canvas-stack" aria-live="polite">
-          <!-- Tab 1: 5 Reader Spectra + Step 2 Interactive Drill & Revise Workbench + Exports -->
+          <!-- Tab 1: 5 Reader Spectra + Step 2 Red-Pen Interrogation & Live Rewrite Workbench + Exports -->
           <div id="view-spectra" class="canvas-stack">
             <div class="panel">
               <h2 class="panel-title">
                 <span id="lenses-heading"></span>
-                <span class="badge badge-indigo" id="stage-proof-pill"></span>
+                <span class="stamp" id="stage-proof-pill"></span>
               </h2>
               <div class="lenses-grid" id="lenses-grid"></div>
             </div>
@@ -180,9 +188,9 @@
               <div class="panel-title-wrap">
                 <h2 class="panel-title" style="margin-bottom:4px;">
                   <span id="findings-heading"></span>
-                  <span class="badge" id="findings-count-pill"></span>
+                  <span class="stamp stamp-red" id="findings-count-pill"></span>
                 </h2>
-                <p class="subtitle" id="step2-subtitle" style="margin:0 0 10px;"></p>
+                <p class="subtitle" id="step2-subtitle" style="margin:0 0 12px;"></p>
               </div>
               <div class="finding-list" id="findings-list"></div>
 
@@ -194,7 +202,7 @@
                 </div>
                 <div class="export-bar-actions">
                   <button type="button" class="btn btn-primary" id="download-revised-btn"></button>
-                  <button type="button" class="btn btn-indigo" id="download-cheatsheet-btn"></button>
+                  <button type="button" class="btn btn-ink" id="download-cheatsheet-btn"></button>
                   <button type="button" class="btn" id="toggle-export-preview-btn"></button>
                 </div>
               </div>
@@ -215,7 +223,7 @@
             <div class="panel">
               <h2 class="panel-title">
                 <span id="triage-heading"></span>
-                <span class="badge badge-teal" id="triage-summary-pill"></span>
+                <span class="stamp stamp-forest" id="triage-summary-pill"></span>
               </h2>
               <div class="triage-filters" id="triage-filters"></div>
               <div class="triage-grid" id="triage-grid"></div>
@@ -224,7 +232,7 @@
             <div class="panel">
               <h2 class="panel-title">
                 <span id="probes-heading"></span>
-                <span class="badge badge-blue" id="probes-rule-pill"></span>
+                <span class="stamp" id="probes-rule-pill"></span>
               </h2>
               <div class="probe-grid" id="probe-grid"></div>
             </div>
@@ -232,7 +240,7 @@
             <div class="panel">
               <h2 class="panel-title">
                 <span id="bridge-heading"></span>
-                <a class="badge badge-indigo" id="bridge-profile-link" href="#" target="_blank" rel="noreferrer"></a>
+                <a class="stamp stamp-forest" id="bridge-profile-link" href="#" target="_blank" rel="noreferrer"></a>
               </h2>
               <div class="bridge-grid" id="bridge-grid"></div>
             </div>
@@ -243,7 +251,7 @@
             <div class="panel">
               <h2 class="panel-title">
                 <span id="diff-heading"></span>
-                <span class="badge badge-teal" id="diff-summary-pill"></span>
+                <span class="stamp stamp-forest" id="diff-summary-pill"></span>
               </h2>
               <p class="subtitle" id="diff-persona-note" style="margin-bottom:10px;"></p>
               <div class="diff-columns" id="diff-columns"></div>
@@ -255,7 +263,7 @@
             <div class="panel-title-wrap">
               <h2 class="panel-title" style="margin-bottom:4px;">
                 <span id="step3-heading"></span>
-                <span class="badge badge-teal" id="step3-pill"></span>
+                <span class="stamp stamp-forest" id="step3-pill"></span>
               </h2>
               <p class="subtitle" id="step3-why" style="margin:0 0 12px;"></p>
             </div>

@@ -28,9 +28,11 @@ jobs:
       - name: Run unit, CLI, and MCP tests
         run: npm test
 
-      - name: Verify demo build freshness and CLI smoke checks
+      - name: Verify demo build freshness, npm packaging, and CLI smoke checks
         run: |
           npm run build:demo
+          npm pack --dry-run
+          node ./bin/resume-prism.mjs analyze --file ./tests/fixtures/sample-resume.pdf --stage mid-senior --role frontend --lang en --format json > /dev/null
           node ./bin/resume-prism.mjs compare --preset campus-new-grad --lang en
           node ./bin/resume-prism.mjs compare --preset engineering-manager --lang zh-CN
           node ./bin/resume-prism.mjs probes --preset staff-commerce-architect --lang en --format json > /dev/null

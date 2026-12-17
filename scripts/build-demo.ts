@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -8,10 +8,19 @@ import {
   compareRevisions,
 } from '../src/index.ts';
 
+async function syncVendorPdfJs(rootDir: string): Promise<void> {
+  const vendorDir = path.join(rootDir, 'docs', 'vendor', 'pdfjs');
+  const legacyBuildDir = path.join(rootDir, 'node_modules', 'pdfjs-dist', 'legacy', 'build');
+  await mkdir(vendorDir, { recursive: true });
+  await copyFile(path.join(legacyBuildDir, 'pdf.min.mjs'), path.join(vendorDir, 'pdf.min.mjs'));
+  await copyFile(path.join(legacyBuildDir, 'pdf.worker.min.mjs'), path.join(vendorDir, 'pdf.worker.min.mjs'));
+}
+
 async function main(): Promise<void> {
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const dataDir = path.join(rootDir, 'docs', 'data');
   await mkdir(dataDir, { recursive: true });
+  await syncVendorPdfJs(rootDir);
 
   const presets = SYNTHETIC_PRESETS.map((preset) => {
     const zh = compareRevisions({
@@ -62,7 +71,7 @@ async function main(): Promise<void> {
 
   const outPath = path.join(dataDir, 'seed-snapshot.json');
   await writeFile(outPath, `${JSON.stringify(snapshot, null, 2)}\n`, 'utf8');
-  console.log(`Wrote ${path.relative(rootDir, outPath)} (Seed=${SYNTHETIC_SEED}, presets=${presets.length})`);
+  console.log(`Wrote ${path.relative(rootDir, outPath)} & synced docs/vendor/pdfjs (Seed=${SYNTHETIC_SEED}, presets=${presets.length})`);
 }
 
 await main();

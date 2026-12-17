@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security & Privacy Advisories
+    url: https://github.com/Liyuk/resume-prism/security/advisories/new
+    about: Privately report security, XSS, or PDF-parsing privacy issues
+  - name: Live Zero-Upload Workbench
+    url: https://liyuk.github.io/resume-prism/
+    about: Run the 100% browser-local PDF & Markdown audit workbench

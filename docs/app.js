@@ -12,6 +12,7 @@ import {
   buildSanitizedDiagnosticPacket,
   compareRevisions,
   exportRevisedResumeMarkdown,
+  extractTextFromPdfBytes,
   getPresetById,
   inspectSingleBullet,
   pickText,
@@ -20,29 +21,34 @@ import {
 const UI = {
   'zh-CN': {
     subtitle:
-      '投递前或晋升述职前花 15 分钟在本地做一次零上传自检：把简历拆给 HR 与四类面试官的五束审阅光谱，逐条模拟 L1–L3 拷打并当场改实，导出修订版与防露馅速查表。',
-    privacyBadge: '100% 浏览器本地运行 — 零服务端存储',
+      '投递前或晋升述职前花 15 分钟在本地做一次红笔稿件体检：把简历拆给 HR 与四类面试官的五束审阅光谱，逐条模拟 L1–L3 拷打并当场改实，导出修订版与防露馅速查表。',
+    privacyBadge: '100% 浏览器本地运行 — 零上传',
     noScoreBadge: '不打 0–100 总分 · 不代写',
-    modeSelf: '审我自己的简历（100% 本地零上传）',
-    modeDemos: '看 4 组前后对比示范',
-    step1Pill: '1. 拖入或粘贴简历（零上传）',
-    step2Pill: '2. 逐条 L1–L3 拷打与当场改实',
-    step3Pill: '3. 导出清单与外部校准',
+    modeSelf: '审我自己的 PDF / Markdown 简历',
+    modeDemos: '看 4 组案例对照',
+    step1Pill: '01 拖入 PDF 或粘贴简历',
+    step2Pill: '02 红笔标险 & L1–L3 改实',
+    step3Pill: '03 导出与校准闭环',
     tabSpectra: '1. 五束光谱 · 逐条拷打改实 · 导出',
     tabProbes: '2. 分诊 (Keep/Narrow/Cut) + 三层追问 + Compass',
     tabDiff: '3. Before / After 对照实验',
     copyPrompt: '复制外部演练提示词',
     copyBrief: '复制 Defense Brief (MD)',
     copied: '已复制到剪贴板',
-    inputHeadingSelf: '第 1 步 · 15 分钟零上传自检入口',
-    inputHeadingDemo: '第 1 步 · 合成对照样本台',
+    inputHeadingSelf: '第 1 步 · 本地稿件审阅台',
+    inputHeadingDemo: '第 1 步 · 案例对照样本台',
     inputPrivacyPill: '零服务器存储',
-    dropzoneTitle: '拖放 .md / .txt / .json (JSON Resume) 到此处，或点击选择文件',
-    dropzoneSub: '仅通过浏览器 FileReader 本地解析，原文绝不离开你的设备',
+    dropzoneTitle: '拖入你的 PDF / Markdown 简历（100% 本地浏览器解析），15 秒标出面试官最可能问穿的 3 句话',
+    dropzoneSub: '支持 .pdf / .md / .txt / .json (JSON Resume) · 仅在当前浏览器本地解析，原文绝不离开设备',
+    pdfParsing: (name, page, total) => `正在本地解析 ${name}（第 ${page}/${total} 页）…`,
+    pdfLoaded: (name, pages, bullets) => `✓ 已本地解析 ${name}（${pages} 页 · 提取 ${bullets} 条要点 · 零上传）`,
+    textFileLoaded: (name) => `✓ 已本地载入 ${name}（零上传）`,
+    pdfNoTextLayer: '未能从该 PDF 提取到可选中文字（可能是纯图片扫描件）。请粘贴纯文本或导出带文字层的 PDF。',
+    pdfParseFailed: 'PDF 本地解析失败：请确认文件未加密且未损坏，或直接粘贴简历文本。',
     btnQuickStarter: '单条经历速检 (1–3 条)',
     btnFullStarter: '完整简历模板',
     btnClearInput: '清空粘贴我的简历',
-    labelPreset: '合成基准样本（Seed = 20261214）',
+    labelPreset: '对照案例样本（Before / After）',
     labelVariant: '草稿版本对比',
     btnBefore: 'Before（过度包装版）',
     btnAfter: 'After（证据落地版）',
@@ -50,13 +56,13 @@ const UI = {
     labelRole: '目标方向（Role）',
     labelNonlinear: '非连续 / 被动转岗经历模式（客观背景 + 1–2 亮点）',
     labelHobby: '圈内爱好跨界模式（商业模式 / 协作 / KPI / 边界四问）',
-    labelResume: '简历全文（支持直接粘贴、修改或拖入 Markdown / 纯文本 / resume.json）',
+    labelResume: '简历稿件全文（拖入 PDF 自动按坐标还原排版，或直接编辑 Markdown / resume.json）',
     localHint: '100% 浏览器本地实时解析 · 零上传',
     labelJd: '目标 JD（可选：检验岗位关键字与金融/数据合规门槛）',
     lensesHeading: '五束审阅光谱（HR + 四类面试官）',
-    findingsHeading: '第 2 步 · 风险逐条模拟拷打 & 当场改实工作台',
+    findingsHeading: '第 2 步 · 红笔标险逐条拷打 & 当场改实工作台',
     step2Subtitle:
-      '对每条被标红的经历点击“开始模拟拷打 & 当场改实”，按 L1 → L2 → L3 口头过一遍并就地修改；红灯会实时转绿（within-ceiling）。',
+      '对每条被红笔标出的经历点击“开始模拟拷打 & 当场改实”，按 L1 → L2 → L3 口头过一遍并就地修改；红灯会实时转成森林绿（within-ceiling）。',
     noFindings:
       '当前所有要点均已通过确定性规则检验（0 项风险警报），处于可辩护上限内！你可以直接下载修订版与面试防露馅速查表。',
     drillOpenBtn: '开始模拟拷打 & 当场改实',
@@ -108,7 +114,7 @@ const UI = {
     kpi1Val: '刻意置零（禁用）',
     kpi1Sub: '拒绝黑盒分数，保留五位人类审阅者独立观察',
     kpi2Label: '20%–30% 改写上限状态',
-    kpi3Label: '风险拦截与归因扫描',
+    kpi3Label: '红笔标险与归因扫描',
     kpi4Label: '分诊分布（Keep / Narrow / Cut）',
     postureLabels: {
       grounded: '证据较扎实',
@@ -125,29 +131,34 @@ const UI = {
   },
   en: {
     subtitle:
-      'Spend 15 minutes on a zero-upload pre-flight self-audit before applying or entering promo review: refract your draft across 5 reader lenses, drill L1–L3 probes & revise bullets inline, export your revised resume & defense cheat sheet, and bridge to Interview Compass.',
-    privacyBadge: '100% client-side in your browser — zero server storage',
+      'Spend 15 minutes on a local red-pen manuscript audit before applying or entering promo review: refract your draft across 5 reader lenses, drill L1–L3 probes & revise bullets inline, export your revised resume & defense cheat sheet, and bridge to Interview Compass.',
+    privacyBadge: '100% local in your browser — zero upload',
     noScoreBadge: 'Zero 0–100 Score · Zero Ghostwriting',
-    modeSelf: 'Audit My Own Resume (Zero Upload)',
-    modeDemos: 'Explore 4 Before/After Demos',
-    step1Pill: '1. Drop / Paste Resume (0 Upload)',
-    step2Pill: '2. Drill L1–L3 & Revise Inline',
-    step3Pill: '3. Export & Calibrate',
+    modeSelf: 'Audit My Own PDF / Markdown Resume',
+    modeDemos: '4 Before / After Case Studies',
+    step1Pill: '01 Drop PDF or Paste Draft',
+    step2Pill: '02 Red-Pen Drill & Revise',
+    step3Pill: '03 Export & Calibrate',
     tabSpectra: '1. Five Spectra · Drill & Revise · Export',
     tabProbes: '2. Keep/Narrow/Cut + 3-Tier Probes + Compass',
     tabDiff: '3. Before vs After Diff',
     copyPrompt: 'Copy Oral-Drill Prompt',
     copyBrief: 'Copy Defense Brief (MD)',
     copied: 'Copied!',
-    inputHeadingSelf: 'Step 1 · 15-Min Zero-Upload Self-Audit',
-    inputHeadingDemo: 'Step 1 · Synthetic Demo Console',
+    inputHeadingSelf: 'Step 1 · Manuscript Desk Input',
+    inputHeadingDemo: 'Step 1 · Case Study Console',
     inputPrivacyPill: 'Zero Server Storage',
-    dropzoneTitle: 'Drop .md / .txt / .json (JSON Resume) here, or click to select',
-    dropzoneSub: 'Parsed 100% locally via browser FileReader — nothing leaves your device',
+    dropzoneTitle: 'Drop your PDF / Markdown resume (100% local browser parsing) — spot the 3 lines interviewers will probe first in 15s',
+    dropzoneSub: 'Supports .pdf, .md, .txt, .json (JSON Resume) · Parsed locally in your browser — nothing leaves your device',
+    pdfParsing: (name, page, total) => `Parsing ${name} locally (page ${page}/${total})…`,
+    pdfLoaded: (name, pages, bullets) => `✓ Parsed ${name} locally (${pages}p · ${bullets} bullets extracted · zero upload)`,
+    textFileLoaded: (name) => `✓ Loaded ${name} locally (zero upload)`,
+    pdfNoTextLayer: 'No selectable text layer found in this PDF (it may be a scanned/image-only PDF). Paste plain text or export a text-layer PDF.',
+    pdfParseFailed: 'Local PDF parsing failed: check that the PDF is valid and unencrypted, or paste your resume text directly.',
     btnQuickStarter: 'Quick 1–3 Bullet Check',
     btnFullStarter: 'Full Resume Template',
     btnClearInput: 'Clear & Paste Mine',
-    labelPreset: 'Synthetic Preset (Seed = 20261214)',
+    labelPreset: 'Calibration Case Study (Before / After)',
     labelVariant: 'Draft Variant',
     btnBefore: 'Before (Over-Packaged)',
     btnAfter: 'After (Evidence-Grounded)',
@@ -155,13 +166,13 @@ const UI = {
     labelRole: 'Target Engineering Role',
     labelNonlinear: 'Non-Linear / Gap History (plain context + 1–2 highlights)',
     labelHobby: 'Hobby-to-Pro Crossover (4 commercial/KPI/boundary checks)',
-    labelResume: 'Resume Text (paste directly, edit live, or drop Markdown / TXT / resume.json)',
+    labelResume: 'Manuscript Text (drop a PDF for coordinate reconstruction, or edit Markdown / resume.json)',
     localHint: '100% client-side in your browser · Zero upload',
     labelJd: 'Target JD (Optional: keyword baseline & compliance check)',
     lensesHeading: 'Five Reader Spectra (HR + 4 Interviewer Lenses)',
-    findingsHeading: 'Step 2 · Interactive Bullet Interrogation & Live Rewrite Workbench',
+    findingsHeading: 'Step 2 · Red-Pen Bullet Interrogation & Live Rewrite Workbench',
     step2Subtitle:
-      'Click "Drill & Revise Bullet" on any flagged bullet to step through L1 → L2 → L3 probes, check off proof points, and revise inline until red risk flags turn green (within-ceiling).',
+      'Click "Drill & Revise Bullet" on any red-pen flagged bullet to step through L1 → L2 → L3 probes, check off proof points, and revise inline until red flags turn forest green (within-ceiling).',
     noFindings:
       'All bullets pass deterministic checks (0 risk flags) and sit within the defensible editing ceiling! Export your revised resume and pre-interview defense cheat sheet below.',
     drillOpenBtn: 'Drill & Revise Bullet',
@@ -213,7 +224,7 @@ const UI = {
     kpi1Val: 'Intentionally Omitted',
     kpi1Sub: '5 separate reader perspectives instead of one scalar badge',
     kpi2Label: '20%–30% Editing Ceiling',
-    kpi3Label: 'Scanner Signals Flagged',
+    kpi3Label: 'Red-Pen Flags Detected',
     kpi4Label: 'Bullet Triage (Keep / Narrow / Cut)',
     postureLabels: {
       grounded: 'Grounded',
@@ -251,6 +262,8 @@ const state = {
   hobbyCrossover: initialMode === 'demos' ? initialPreset.defaultHobbyCrossover : false,
   triageFilter: 'all',
   customEdited: false,
+  uploadedSourceKind: null,
+  fileStatus: null,
   originalResumeText: '',
   openDrillBulletIds: new Set(),
   sessionTouchedBulletIds: new Set(),
@@ -271,6 +284,7 @@ const els = {
   demoControls: document.getElementById('demo-controls'),
   fileDropzone: document.getElementById('file-dropzone'),
   fileUpload: document.getElementById('file-upload'),
+  fileStatusBanner: document.getElementById('file-status-banner'),
   btnQuickStarter: document.getElementById('btn-quick-starter'),
   btnFullStarter: document.getElementById('btn-full-starter'),
   btnClearInput: document.getElementById('btn-clear-input'),
@@ -335,6 +349,17 @@ function resetSessionDrillState() {
   state.droppedBullets = [];
 }
 
+function setFileStatus(kind, text) {
+  state.fileStatus = kind ? { kind, text } : null;
+  if (!state.fileStatus) {
+    els.fileStatusBanner.className = 'file-status hidden';
+    els.fileStatusBanner.textContent = '';
+    return;
+  }
+  els.fileStatusBanner.className = `file-status status-${state.fileStatus.kind}`;
+  els.fileStatusBanner.textContent = state.fileStatus.text;
+}
+
 function syncUrlLang() {
   try {
     const url = new URL(window.location.href);
@@ -369,6 +394,8 @@ function loadSelfAuditStarter(kind) {
   els.jdInput.value = '';
   state.originalResumeText = text;
   state.customEdited = false;
+  state.uploadedSourceKind = null;
+  setFileStatus(null, '');
   resetSessionDrillState();
   populateSelects();
 }
@@ -386,6 +413,8 @@ function loadPresetText() {
   els.toggleNonlinear.checked = state.nonLinearHistory;
   els.toggleHobby.checked = state.hobbyCrossover;
   state.customEdited = false;
+  state.uploadedSourceKind = null;
+  setFileStatus(null, '');
   resetSessionDrillState();
   populateSelects();
 }
@@ -510,7 +539,15 @@ function renderSummaryKpisAndLenses(report) {
   const t = UI[state.locale];
 
   els.formatDetectedPill.textContent =
-    report.parsed.sourceFormat === 'json-resume' ? 'JSON Resume' : 'Markdown / Text';
+    state.uploadedSourceKind === 'pdf'
+      ? state.locale === 'en'
+        ? 'PDF (Local)'
+        : 'PDF（本地解析）'
+      : report.parsed.sourceFormat === 'json-resume'
+        ? 'JSON Resume'
+        : 'Markdown / Text';
+  els.formatDetectedPill.className =
+    state.uploadedSourceKind === 'pdf' ? 'mono-tag tag-forest' : 'mono-tag';
 
   document.getElementById('kpi-label-1').textContent = t.kpi1Label;
   document.getElementById('kpi-value-1').textContent = t.kpi1Val;
@@ -1091,28 +1128,74 @@ els.btnClearInput.addEventListener('click', () => {
   els.resumeInput.value = '';
   state.originalResumeText = '';
   state.customEdited = true;
+  state.uploadedSourceKind = null;
+  setFileStatus(null, '');
   resetSessionDrillState();
   renderAll();
   els.resumeInput.focus();
 });
 
-function loadLocalFile(file) {
+async function loadLocalFile(file) {
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    if (typeof reader.result === 'string') {
-      els.resumeInput.value = reader.result;
-      state.originalResumeText = reader.result;
+  const t = UI[state.locale];
+  const fileName = file.name || 'resume';
+  const isPdf = fileName.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf';
+
+  if (isPdf) {
+    setFileStatus('loading', t.pdfParsing(fileName, 1, '?'));
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+      const extracted = await extractTextFromPdfBytes(arrayBuffer, {
+        workerSrc: './vendor/pdfjs/pdf.worker.min.mjs',
+        onProgress: ({ page, totalPages }) => {
+          setFileStatus('loading', UI[state.locale].pdfParsing(fileName, page, totalPages));
+        },
+      });
+      if (!extracted.hasTextLayer || !extracted.text.trim()) {
+        setFileStatus('error', UI[state.locale].pdfNoTextLayer);
+        return;
+      }
+      els.resumeInput.value = extracted.text;
+      state.originalResumeText = extracted.text;
       state.customEdited = true;
+      state.uploadedSourceKind = 'pdf';
       resetSessionDrillState();
+      setFileStatus('ok', UI[state.locale].pdfLoaded(fileName, extracted.pageCount, extracted.bulletCount));
       renderAll();
+    } catch (err) {
+      console.error('Local PDF parsing error:', err);
+      setFileStatus('error', UI[state.locale].pdfParseFailed);
+    } finally {
+      els.fileUpload.value = '';
     }
-  };
-  reader.readAsText(file);
+    return;
+  }
+
+  try {
+    const text = await file.text();
+    els.resumeInput.value = text;
+    state.originalResumeText = text;
+    state.customEdited = true;
+    state.uploadedSourceKind = 'text';
+    resetSessionDrillState();
+    setFileStatus('ok', t.textFileLoaded(fileName));
+    renderAll();
+  } catch (err) {
+    console.error('Local text file read error:', err);
+  } finally {
+    els.fileUpload.value = '';
+  }
 }
 
 els.fileUpload.addEventListener('change', () => {
-  loadLocalFile(els.fileUpload.files?.[0]);
+  void loadLocalFile(els.fileUpload.files?.[0]);
+});
+
+els.fileDropzone.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    els.fileUpload.click();
+  }
 });
 
 els.fileDropzone.addEventListener('dragover', (e) => {
@@ -1128,7 +1211,7 @@ els.fileDropzone.addEventListener('drop', (e) => {
   e.preventDefault();
   els.fileDropzone.classList.remove('dragover');
   const file = e.dataTransfer?.files?.[0];
-  loadLocalFile(file);
+  void loadLocalFile(file);
 });
 
 for (const btn of [els.tabSpectra, els.tabProbes, els.tabDiff]) {
